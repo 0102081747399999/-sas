@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Central POS - Custom Styles & Print Engine
+   سستم كاشير وإدارة سنترال - الأنماط والطباعة الحرارية
+   ========================================================================== */
+
+/* Custom Dark Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B192C;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E3A8A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+/* Tabular numbers for clean prices, phone numbers, and barcodes */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Material Symbols alignment helper */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Pulse Animation for Live Cloud Sync */
+@keyframes pulse-dot {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+.animate-pulse-sync {
+  animation: pulse-dot 1.8s infinite ease-in-out;
+}
+
+/* Thermal POS Receipt Styling */
+.thermal-receipt {
+  font-family: 'JetBrains Mono', 'Cairo', monospace, sans-serif;
+  color: #111827;
+  background: #ffffff;
+  padding: 16px;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 13px;
+  line-height: 1.4;
+  direction: rtl;
+}
+
+.receipt-dashed {
+  border-top: 1px dashed #6b7280;
+  margin: 10px 0;
+}
+
+.receipt-double {
+  border-top: 2px dashed #111827;
+  margin: 10px 0;
+}
+
+/* Print Rules - Optimizes strictly for Thermal 80mm & 58mm printers */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #receipt-print-area, #receipt-print-area * {
+    visibility: visible;
+  }
+  #receipt-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm !important;
+    max-width: 80mm !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12px !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+}

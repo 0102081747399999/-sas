@@ -1,0 +1,454 @@
+﻿<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <script>window.location.replace('../../index.html#vf-cash');</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فودافون كاش (10 خطوط) — سستم كاشير وإدارة سنترال</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-deep': '#0B192C',
+        'surface': '#0F172A',
+        'surface-container-low': '#131F33',
+        'surface-container': '#1E293B',
+        'surface-container-high': '#283548',
+        'on-surface': '#F1F5F9',
+        'on-surface-variant': '#CBD5E1',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E3A8A',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#1E3A8A',
+        'on-secondary': '#EFF6FF',
+        'outline': '#475569',
+        'outline-variant': '#334155',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Tajawal"', 'sans-serif'],
+        'label': ['"Cairo"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=Tajawal:wght@500;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="flex min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Right Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex flex-col w-72 shrink-0 min-h-[1024px] bg-navy-deep border-l border-outline-variant p-gutter-md gap-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center gap-gutter-sm px-2 py-3 border-b border-outline-variant">
+        <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+        </span>
+        <div>
+          <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">سنترال برو</p>
+          <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">كاشير وإدارة المبيعات</p>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-gutter-xs flex-1" aria-label="القائمة الرئيسية">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">لوحة الإدارة</span>
+        </a>
+
+        <!-- Collapsible Vodafone Cash 10 Lines (Expanded here) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <button type="button" onclick="toggleVfMenu()" class="flex items-center justify-between gap-gutter-sm px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance_wallet</span>
+              <span data-design-text-token="label-lg">فودافون كاش (10 خطوط)</span>
+            </span>
+            <span id="vf-chevron" class="material-symbols-outlined text-title-lg" aria-hidden="true">expand_less</span>
+          </button>
+          <div id="vf-submenu" class="flex flex-col gap-1 pr-4 border-r border-outline-variant mr-3"></div>
+        </div>
+
+        <a href="../chargers-cables/ChargersCables.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cable</span>
+          <span data-design-text-token="label-lg">الشواحن والوصلات</span>
+        </a>
+
+        <a href="../phones-sales/PhonesSales.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smartphone</span>
+          <span data-design-text-token="label-lg">مبيعات التليفونات</span>
+        </a>
+
+        <a href="../headphones/Headphones.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">headphones</span>
+          <span data-design-text-token="label-lg">قسم السماعات</span>
+        </a>
+
+        <a href="../speakers/Speakers.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">speaker</span>
+          <span data-design-text-token="label-lg">قسم الصبات</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-4 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleMobileMenu()" aria-label="فتح القائمة" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div>
+            <h1 id="page-line-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">فودافون كاش — خط 1</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">إدارة رصيد الخط، الحد الشهري، وسجل الإيداع والسحب المستقل</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs flex-wrap" id="line-quick-pills"></div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg">
+        <!-- Line Identity & Balance Summary -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <form onsubmit="saveLineSettings(event)" class="lg:col-span-2 bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-lg text-on-surface">بيانات الخط والحد الشهري</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">اسم / وصف الخط</span>
+                <input id="line-label-input" type="text" placeholder="مثال: خط 1 الرئيسي" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">رقم خط فودافون كاش</span>
+                <input id="line-number-input" type="tel" dir="ltr" placeholder="010xxxxxxxx" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">الرصيد الحالي (ج.م)</span>
+                <input id="line-balance-input" type="number" min="0" step="0.01" placeholder="0" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">الحد الشهري المتاح (ج.م)</span>
+                <input id="line-limit-input" type="number" min="0" step="0.01" placeholder="0" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">save</span>
+                <span>حفظ إعدادات الخط</span>
+              </button>
+            </div>
+          </form>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div>
+              <p class="font-body text-body-md text-on-surface-variant">الرصيد الفعلي للخط</p>
+              <p id="line-balance-display" class="font-headline text-display-lg text-on-surface tabular-nums mt-1">0 ج.م</p>
+            </div>
+            <div class="pt-gutter-md border-t border-outline-variant">
+              <p class="font-body text-body-md text-on-surface-variant">الحد الشهري المتبقي</p>
+              <p id="line-limit-display" class="font-headline text-headline-md text-on-primary-container tabular-nums mt-1">0 ج.م</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Transaction Entry Form -->
+        <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-lg text-on-surface">+ تسجيل عملية جديدة على الخط</h2>
+          <form onsubmit="addLineTransaction(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-end">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">نوع العملية</span>
+              <select id="tx-type" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="in">إيداع / استلام</option>
+                <option value="out">سحب / تحويل</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">المبلغ (ج.م)</span>
+              <input id="tx-amount" type="number" min="1" step="0.01" required placeholder="0" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">العمولة (ج.م)</span>
+              <input id="tx-commission" type="number" min="0" step="0.01" value="0" placeholder="0" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">ملاحظات</span>
+              <input id="tx-notes" type="text" placeholder="رقم العميل أو بيان" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+              <span>إضافة العملية</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Line Transaction History -->
+        <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-lg text-on-surface">سجل عمليات الخط</h2>
+          <div class="w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded-md">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container">
+                  <th scope="col" class="px-4 py-3 font-label text-label-lg text-on-surface-variant">العملية</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-lg text-on-surface-variant">المبلغ</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-lg text-on-surface-variant">العمولة</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-lg text-on-surface-variant">ملاحظات</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-lg text-on-surface-variant">الوقت</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-lg text-on-surface-variant">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="vf-tx-body" class="divide-y divide-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <dialog id="confirm-dialog" role="alertdialog" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg text-on-surface max-w-md w-full backdrop:bg-navy-deep/80">
+    <header class="flex items-center gap-gutter-sm mb-gutter-md">
+      <span class="w-10 h-10 rounded-md bg-error-container text-on-error-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+      </span>
+      <h2 class="font-headline text-title-lg text-on-surface">تأكيد الحذف</h2>
+    </header>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">هل أنت متأكد من حذف هذه العملية من سجل الخط؟</p>
+    <footer class="flex items-center justify-end gap-gutter-sm">
+      <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg">إلغاء</button>
+      <button type="button" id="confirm-action-btn" class="px-4 py-2 rounded-md bg-error text-on-error font-label text-label-lg">تأكيد الحذف</button>
+    </footer>
+  </dialog>
+
+  <script>
+    const STORE_KEY = 'central_pos_store_v1';
+    let memoryFallback = null;
+    let currentLine = new URLSearchParams(window.location.search).get('line') || '1';
+    if (Number(currentLine) < 1 || Number(currentLine) > 10) currentLine = '1';
+    let pendingDeleteId = null;
+
+    function createEmptyStore() {
+      const vfLines = {};
+      for (let i = 1; i <= 10; i++) {
+        vfLines[String(i)] = { number: '', label: 'خط ' + i, balance: 0, monthlyLimit: 0, transactions: [] };
+      }
+      return { chargers: [], phones: [], headphones: [], speakers: [], transactions: [], vfLines };
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return createEmptyStore();
+        return Object.assign(createEmptyStore(), JSON.parse(raw));
+      } catch (e) {
+        return memoryFallback || createEmptyStore();
+      }
+    }
+
+    function saveStore(data) {
+      memoryFallback = data;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    function toggleVfMenu() {
+      const sub = document.getElementById('vf-submenu');
+      const chev = document.getElementById('vf-chevron');
+      sub.classList.toggle('hidden');
+      sub.classList.toggle('flex');
+      chev.textContent = sub.classList.contains('hidden') ? 'expand_more' : 'expand_less';
+    }
+
+    function toggleMobileMenu() {
+      const side = document.getElementById('app-sidebar');
+      side.classList.toggle('hidden');
+      side.classList.toggle('flex');
+    }
+
+    function switchLine(n) {
+      currentLine = String(n);
+      renderLinePage();
+    }
+
+    function saveLineSettings(e) {
+      e.preventDefault();
+      const store = loadStore();
+      const line = store.vfLines[currentLine];
+      line.label = document.getElementById('line-label-input').value.trim() || ('خط ' + currentLine);
+      line.number = document.getElementById('line-number-input').value.trim();
+      line.balance = Number(document.getElementById('line-balance-input').value || 0);
+      line.monthlyLimit = Number(document.getElementById('line-limit-input').value || 0);
+      saveStore(store);
+      renderLinePage();
+    }
+
+    function addLineTransaction(e) {
+      e.preventDefault();
+      const store = loadStore();
+      const line = store.vfLines[currentLine];
+      const type = document.getElementById('tx-type').value;
+      const amount = Number(document.getElementById('tx-amount').value || 0);
+      const commission = Number(document.getElementById('tx-commission').value || 0);
+      const notes = document.getElementById('tx-notes').value.trim();
+      if (amount <= 0) return;
+
+      if (type === 'in') {
+        line.balance = Number(line.balance || 0) + amount;
+      } else {
+        line.balance = Math.max(0, Number(line.balance || 0) - amount);
+      }
+      line.transactions.unshift({
+        id: Date.now() + Math.random(),
+        type,
+        amount,
+        commission,
+        notes: notes || '—',
+        time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveStore(store);
+      document.getElementById('tx-amount').value = '';
+      document.getElementById('tx-commission').value = '0';
+      document.getElementById('tx-notes').value = '';
+      renderLinePage();
+    }
+
+    function confirmDeleteTx(id) {
+      pendingDeleteId = id;
+      document.getElementById('confirm-dialog').showModal();
+    }
+
+    function closeConfirmModal() {
+      pendingDeleteId = null;
+      document.getElementById('confirm-dialog').close();
+    }
+
+    document.getElementById('confirm-action-btn').addEventListener('click', function () {
+      if (pendingDeleteId !== null) {
+        const store = loadStore();
+        const line = store.vfLines[currentLine];
+        line.transactions = line.transactions.filter(t => String(t.id) !== String(pendingDeleteId));
+        saveStore(store);
+        renderLinePage();
+      }
+      closeConfirmModal();
+    });
+
+    function renderLinePage() {
+      const store = loadStore();
+      const line = store.vfLines[currentLine];
+
+      // Sidebar 1..10
+      const sub = document.getElementById('vf-submenu');
+      sub.innerHTML = Array.from({ length: 10 }, (_, idx) => {
+        const n = String(idx + 1);
+        const active = n === currentLine;
+        return `<button type="button" onclick="switchLine(${n})" class="text-right px-3 py-1.5 rounded-sm text-body-md ${active ? 'bg-primary-container text-on-primary-container font-bold' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'}">خط ${n}</button>`;
+      }).join('');
+
+      // Header pills 1..10
+      const pills = document.getElementById('line-quick-pills');
+      pills.innerHTML = Array.from({ length: 10 }, (_, idx) => {
+        const n = String(idx + 1);
+        const active = n === currentLine;
+        return `<button type="button" onclick="switchLine(${n})" class="px-2.5 py-1 rounded-sm font-label text-label-sm ${active ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface'}">${n}</button>`;
+      }).join('');
+
+      document.getElementById('page-line-heading').textContent = 'فودافون كاش — ' + (line.label || ('خط ' + currentLine));
+      document.getElementById('line-label-input').value = line.label || ('خط ' + currentLine);
+      document.getElementById('line-number-input').value = line.number || '';
+      document.getElementById('line-balance-input').value = line.balance || 0;
+      document.getElementById('line-limit-input').value = line.monthlyLimit || 0;
+
+      document.getElementById('line-balance-display').textContent = Number(line.balance || 0).toLocaleString('en-US') + ' ج.م';
+      document.getElementById('line-limit-display').textContent = Number(line.monthlyLimit || 0).toLocaleString('en-US') + ' ج.م';
+
+      const tbody = document.getElementById('vf-tx-body');
+      if (!line.transactions || line.transactions.length === 0) {
+        tbody.innerHTML = `<tr>
+          <td colspan="6" class="px-4 py-10 text-center">
+            <p class="font-body text-body-md text-on-surface-variant">لا توجد عمليات مسجلة على هذا الخط حتى الآن</p>
+          </td>
+        </tr>`;
+      } else {
+        tbody.innerHTML = line.transactions.map(t => `<tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+          <td class="px-4 py-3">
+            <span class="px-2.5 py-1 rounded-sm font-label text-label-sm ${t.type === 'in' ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container'}">${t.type === 'in' ? 'إيداع / استلام' : 'سحب / تحويل'}</span>
+          </td>
+          <td class="px-4 py-3 font-headline text-title-md text-on-surface tabular-nums">${t.amount} ج.م</td>
+          <td class="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums">${t.commission} ج.م</td>
+          <td class="px-4 py-3 font-body text-body-md text-on-surface">${t.notes}</td>
+          <td class="px-4 py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">${t.time}</td>
+          <td class="px-4 py-3">
+            <button type="button" onclick="confirmDeleteTx('${t.id}')" aria-label="حذف" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-error-container hover:text-on-error-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+            </button>
+          </td>
+        </tr>`).join('');
+      }
+    }
+
+    renderLinePage();
+  </script>
+
+
+</body></html>

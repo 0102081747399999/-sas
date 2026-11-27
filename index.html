@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سستم كاشير وإدارة سنترال — سنترال برو</title>
+
+  <!-- Tailwind CSS CDN with plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'navy-deep': '#0B192C',
+            'surface': '#0F172A',
+            'surface-container-low': '#131F33',
+            'surface-container': '#1E293B',
+            'surface-container-high': '#283548',
+            'on-surface': '#F1F5F9',
+            'on-surface-variant': '#CBD5E1',
+            'primary': '#2563EB',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#1E3A8A',
+            'on-primary-container': '#DBEAFE',
+            'secondary': '#1E3A8A',
+            'on-secondary': '#EFF6FF',
+            'outline': '#475569',
+            'outline-variant': '#334155',
+            'success': '#059669',
+            'on-success': '#1C1C1C',
+            'success-container': '#064E3B',
+            'on-success-container': '#A7F3D0',
+            'warning': '#D97706',
+            'on-warning': '#2A2A2A',
+            'warning-container': '#78350F',
+            'on-warning-container': '#FDE68A',
+            'error': '#DC2626',
+            'on-error': '#FFFFFF',
+            'error-container': '#7F1D1D',
+            'on-error-container': '#FECACA',
+          },
+          fontFamily: {
+            'display': ['"Cairo"', 'sans-serif'],
+            'headline': ['"Cairo"', 'sans-serif'],
+            'title': ['"Cairo"', 'sans-serif'],
+            'body': ['"Tajawal"', 'sans-serif'],
+            'label': ['"Cairo"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Cairo, Tajawal, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- Custom CSS for Thermal Receipt & Animations -->
+  <link rel="stylesheet" href="css/custom.css">
+
+  <!-- Firebase Compat SDKs (CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen selection:bg-primary selection:text-on-primary">
+
+  <div class="flex min-h-screen w-full">
+    
+    <!-- Persistent Right Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex flex-col w-72 shrink-0 min-h-screen bg-navy-deep border-l border-outline-variant p-4 gap-4 z-40 fixed lg:relative right-0 top-0 bottom-0 shadow-2xl lg:shadow-none">
+      
+      <!-- Brand & Shop Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-md">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">storefront</span>
+          </span>
+          <div>
+            <h2 class="font-headline text-lg font-bold text-on-surface">سنترال برو</h2>
+            <p class="font-body text-xs text-on-surface-variant">كاشير وإدارة المبيعات</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden text-on-surface-variant hover:text-on-surface p-1">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="flex flex-col gap-1.5 flex-1 overflow-y-auto" aria-label="القائمة الرئيسية">
+        
+        <!-- 1. لوحة الإدارة -->
+        <a href="#dashboard" onclick="navigateTo('dashboard')" data-nav-target="dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-primary text-on-primary font-label text-sm font-semibold transition-all">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span>لوحة الإدارة</span>
+        </a>
+
+        <!-- 2. أرقام فودافون كاش (10 خطوط) -->
+        <div class="flex flex-col gap-1">
+          <button type="button" onclick="toggleVfMenu()" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-sm font-semibold transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-xl text-red-500">account_balance_wallet</span>
+              <span>فودافون كاش (10 خطوط)</span>
+            </span>
+            <span id="vf-chevron" class="material-symbols-outlined text-xl">expand_more</span>
+          </button>
+          
+          <div id="vf-submenu" class="hidden flex-col gap-1 pr-4 border-r-2 border-outline-variant mr-3 py-1">
+            <a href="#vf-cash?line=1" onclick="navigateTo('vf-cash', 1)" data-nav-target="vf-cash" data-nav-line="1" class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-between">
+              <span>خط 1</span>
+              <span class="text-[10px] text-primary">رئيسي</span>
+            </a>
+            <a href="#vf-cash?line=2" onclick="navigateTo('vf-cash', 2)" data-nav-target="vf-cash" data-nav-line="2" class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface">خط 2</a>
+            <a href="#vf-cash?line=3" onclick="navigateTo('vf-cash', 3)" data-nav-target="vf-cash" data-nav-line="3" class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface">خط 3</a>
+            <a href="#vf-cash?line=4" onclick="navigateTo('vf-cash', 4)" data-nav-target="vf-cash" data-nav-line="4" class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface">خط 4</a>
+            <a href="#vf-cash?line=5" onclick="navigateTo('vf-cash', 5)" data-nav-target="vf-cash" data-nav-line="5" class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface">خط 5</a>
+            <a href="#vf-cash?line=6" onclick="navigateTo('vf-cash', 6)" data-nav-target="vf-cash" data-nav-line="6" class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface">خط 6</a>
+            <a href="#vf-cash?line=7" onclick="navigateTo('vf-cash', 7)" data-nav-target="vf-cash" data-nav-line="7" class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface">خط 7</a>
+            <a href="#vf-cash?line=8" onclick="navigateTo('vf-cash', 8)" data-nav-target="vf-cash" data-nav-line="8" class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface">خط 8</a>
+            <a href="#vf-cash?line=9" onclick="navigateTo('vf-cash', 9)" data-nav-target="vf-cash" data-nav-line="9" class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface">خط 9</a>
+            <a href="#vf-cash?line=10" onclick="navigateTo('vf-cash', 10)" data-nav-target="vf-cash" data-nav-line="10" class="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface">خط 10</a>
+          </div>
+        </div>
+
+        <!-- 3. الشواحن والوصلات -->
+        <a href="#chargers" onclick="navigateTo('chargers')" data-nav-target="chargers" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-sm font-semibold transition-colors">
+          <span class="material-symbols-outlined text-xl text-amber-500">cable</span>
+          <span>الشواحن والوصلات</span>
+        </a>
+
+        <!-- 4. مبيعات التليفونات -->
+        <a href="#phones" onclick="navigateTo('phones')" data-nav-target="phones" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-sm font-semibold transition-colors">
+          <span class="material-symbols-outlined text-xl text-blue-400">smartphone</span>
+          <span>مبيعات التليفونات</span>
+        </a>
+
+        <!-- 5. قسم السماعات -->
+        <a href="#headphones" onclick="navigateTo('headphones')" data-nav-target="headphones" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-sm font-semibold transition-colors">
+          <span class="material-symbols-outlined text-xl text-emerald-400">headphones</span>
+          <span>قسم السماعات</span>
+        </a>
+
+        <!-- 6. قسم الصبات -->
+        <a href="#speakers" onclick="navigateTo('speakers')" data-nav-target="speakers" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-sm font-semibold transition-colors">
+          <span class="material-symbols-outlined text-xl text-purple-400">speaker</span>
+          <span>قسم الصبات</span>
+        </a>
+      </nav>
+
+      <!-- Bottom Sidebar Controls -->
+      <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+        <button type="button" onclick="openFirebaseModal()" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant text-xs text-on-surface font-medium transition-colors">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-amber-400">cloud_sync</span>
+            <span>ربط فايربيز (Firebase)</span>
+          </span>
+          <span class="material-symbols-outlined text-sm">settings</span>
+        </button>
+
+        <button type="button" onclick="confirmResetAll()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-surface-container text-error hover:bg-error-container hover:text-on-error-container border border-outline-variant font-label text-xs font-semibold transition-colors">
+          <span class="material-symbols-outlined text-base">restart_alt</span>
+          <span>إعادة ضبط البيانات (0)</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      
+      <!-- Top Application Header -->
+      <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-outline-variant px-4 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        
+        <!-- Right: Mobile toggle & Global Barcode Scanner -->
+        <div class="flex items-center gap-3 flex-1 max-w-xl">
+          <button type="button" onclick="toggleMobileMenu()" aria-label="فتح القائمة" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+
+          <!-- Quick Barcode Checkout Bar -->
+          <form onsubmit="handleBarcodeScanSubmit(event)" class="relative flex-1">
+            <div class="relative flex items-center">
+              <span class="absolute right-3.5 text-primary pointer-events-none flex items-center">
+                <span class="material-symbols-outlined text-xl">barcode_scanner</span>
+              </span>
+              <input id="barcode-checkout-input" type="text" dir="ltr" placeholder="امسح باركود المنتج للبيع الفوري (أو اضغط F2)..." class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface pr-11 pl-4 py-2 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary shadow-inner placeholder:text-on-surface-variant/60">
+              <button type="submit" class="absolute left-2 px-2.5 py-1 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold">
+                إضافة
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Left: Status Badges, Excel Exports, Cart -->
+        <div class="flex items-center gap-3">
+          
+          <!-- Firebase Sync Status Badge (Click to open settings) -->
+          <div id="firebase-status-badge" onclick="openFirebaseModal()" title="إعدادات سحابة فايربيز" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant text-xs cursor-pointer hover:bg-surface-container-high transition-all">
+            <span id="firebase-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+            <span id="firebase-status-text">فايربيز: وضع محلي (اضغط للربط)</span>
+          </div>
+
+          <!-- Excel Reports Dropdown -->
+          <div class="relative group">
+            <button type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface text-xs font-semibold transition-colors">
+              <span class="material-symbols-outlined text-base text-emerald-400">table_view</span>
+              <span class="hidden md:inline">تصدير إكسيل</span>
+              <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="absolute left-0 mt-1 w-48 bg-surface-container border border-outline-variant rounded-xl shadow-xl hidden group-hover:flex flex-col py-1 z-50">
+              <button type="button" onclick="ExcelExportEngine.exportSalesReport()" class="px-4 py-2 text-right text-xs text-on-surface hover:bg-surface-container-high hover:text-primary transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">receipt</span>
+                <span>تصدير تقرير المبيعات</span>
+              </button>
+              <button type="button" onclick="ExcelExportEngine.exportInventoryReport()" class="px-4 py-2 text-right text-xs text-on-surface hover:bg-surface-container-high hover:text-primary transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">inventory_2</span>
+                <span>تصدير جرد المخزون الشامل</span>
+              </button>
+              <button type="button" onclick="ExcelExportEngine.exportVodafoneCashReport('all')" class="px-4 py-2 text-right text-xs text-on-surface hover:bg-surface-container-high hover:text-primary transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">wallet</span>
+                <span>تصدير كشف فودافون كاش</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Cart Button -->
+          <a href="#dashboard" onclick="navigateTo('dashboard')" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold shadow-md hover:bg-primary-container transition-all">
+            <span class="material-symbols-outlined text-base">shopping_cart</span>
+            <span class="hidden sm:inline">الفاتورة</span>
+            <span id="cart-count-badge" class="w-5 h-5 rounded-full bg-white text-primary text-[11px] font-bold flex items-center justify-center">0</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content Pages Container -->
+      <main class="flex-1 p-4 lg:p-8 flex flex-col gap-6">
+
+        <!-- ======================================================== -->
+        <!-- VIEW 1: لوحة الإدارة (Admin Dashboard)                   -->
+        <!-- ======================================================== -->
+        <div id="view-dashboard" class="flex flex-col gap-6">
+          
+          <!-- Header Title -->
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-2xl font-bold text-on-surface">لوحة الإدارة</h1>
+            <p class="font-body text-sm text-on-surface-variant">ملخص المبيعات اليومية، رصيد الدرج، إجمالي فودافون كاش، ونقطة البيع</p>
+          </div>
+
+          <!-- KPI Cards Grid (Starts at 0 EGP / 0 items) -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="مؤشرات الأداء">
+            
+            <!-- Daily Sales -->
+            <article class="bg-surface-container border border-outline-variant rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm hover:border-primary/50 transition-all">
+              <header class="flex items-center justify-between">
+                <h3 class="font-body text-sm text-on-surface-variant">إجمالي مبيعات اليوم</h3>
+                <span class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-xl">point_of_sale</span>
+                </span>
+              </header>
+              <div class="flex items-baseline gap-1.5">
+                <span id="kpi-daily-sales" class="font-headline text-3xl font-bold text-on-surface tabular-nums">0</span>
+                <span class="font-body text-xs text-on-surface-variant">ج.م</span>
+              </div>
+            </article>
+
+            <!-- Cash Drawer -->
+            <article class="bg-surface-container border border-outline-variant rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm hover:border-success/50 transition-all">
+              <header class="flex items-center justify-between">
+                <h3 class="font-body text-sm text-on-surface-variant">رصيد الدرج النقدي</h3>
+                <span class="w-10 h-10 rounded-xl bg-success-container text-on-success-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-xl">payments</span>
+                </span>
+              </header>
+              <div class="flex items-baseline gap-1.5">
+                <span id="kpi-cash-drawer" class="font-headline text-3xl font-bold text-on-surface tabular-nums">0</span>
+                <span class="font-body text-xs text-on-surface-variant">ج.م</span>
+              </div>
+            </article>
+
+            <!-- Total Vodafone Cash (10 lines) -->
+            <article class="bg-surface-container border border-outline-variant rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm hover:border-red-500/50 transition-all">
+              <header class="flex items-center justify-between">
+                <h3 class="font-body text-sm text-on-surface-variant">إجمالي أرصدة فودافون كاش</h3>
+                <span class="w-10 h-10 rounded-xl bg-red-950/60 text-red-400 border border-red-800/40 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+                </span>
+              </header>
+              <div class="flex items-baseline gap-1.5">
+                <span id="kpi-vf-total" class="font-headline text-3xl font-bold text-on-surface tabular-nums">0</span>
+                <span class="font-body text-xs text-on-surface-variant">ج.م (10 خطوط)</span>
+              </div>
+            </article>
+
+            <!-- Total Inventory Count -->
+            <article class="bg-surface-container border border-outline-variant rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm hover:border-amber-500/50 transition-all">
+              <header class="flex items-center justify-between">
+                <h3 class="font-body text-sm text-on-surface-variant">إجمالي أصناف المخزون</h3>
+                <span class="w-10 h-10 rounded-xl bg-amber-950/60 text-amber-400 border border-amber-800/40 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-xl">inventory_2</span>
+                </span>
+              </header>
+              <div class="flex items-baseline gap-1.5">
+                <span id="kpi-inventory-count" class="font-headline text-3xl font-bold text-on-surface tabular-nums">0</span>
+                <span class="font-body text-xs text-on-surface-variant">صنف متاح</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Active Cashier Cart Widget -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-outline-variant">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-2xl">receipt</span>
+                <h2 class="font-headline text-lg font-bold text-on-surface">الفاتورة النشطة الحالية (كاشير)</h2>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-xs text-on-surface-variant">إجمالي الفاتورة:</span>
+                  <span id="cart-total-badge" class="font-headline text-xl font-bold text-primary tabular-nums">0 ج.م</span>
+                </div>
+                <button type="button" onclick="clearCart()" class="px-3 py-1.5 rounded-xl bg-surface-container-high hover:bg-error-container text-on-surface-variant hover:text-on-error-container text-xs transition-colors">
+                  إفراغ الفاتورة
+                </button>
+                <button type="button" onclick="completeCartCheckout()" class="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-success hover:bg-success/90 text-white font-bold text-sm shadow-md transition-all">
+                  <span class="material-symbols-outlined text-lg">check_circle</span>
+                  <span>إتمام البيع وطباعة الفاتورة</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-list" class="flex flex-col gap-2 max-h-72 overflow-y-auto"></div>
+          </section>
+
+          <!-- Recent Transactions Log -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-on-surface-variant text-xl">history</span>
+                <h2 class="font-headline text-lg font-bold text-on-surface">سجل المبيعات الأخيرة</h2>
+              </div>
+              <button type="button" onclick="ExcelExportEngine.exportSalesReport()" class="text-xs text-primary hover:underline flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">download</span>
+                <span>تصدير السجل إكسيل</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-outline-variant">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant text-xs font-semibold border-b border-outline-variant">
+                    <th class="px-4 py-3">رقم الفاتورة</th>
+                    <th class="px-4 py-3">البيان / الأصناف</th>
+                    <th class="px-4 py-3">القسم</th>
+                    <th class="px-4 py-3">المبلغ</th>
+                    <th class="px-4 py-3">الوقت</th>
+                    <th class="px-4 py-3 text-left">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-transactions-body" class="divide-y divide-outline-variant/40 text-sm"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 2: أرقام فودافون كاش (10 خطوط منفصلة)              -->
+        <!-- ======================================================== -->
+        <div id="view-vf-cash" class="hidden flex flex-col gap-6">
+          
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h1 id="vf-line-heading" class="font-headline text-2xl font-bold text-on-surface">فودافون كاش — خط 1</h1>
+              <p class="font-body text-sm text-on-surface-variant">إدارة رصيد الخط، الحد الشهري، وسجل عمليات الإيداع والسحب المستقل لكل خط</p>
+            </div>
+            <!-- Quick Line Switcher Pills -->
+            <div id="vf-line-pills" class="flex items-center gap-1.5 flex-wrap"></div>
+          </div>
+
+          <!-- Line Settings & Balance Overview -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Edit Line Form -->
+            <form onsubmit="saveVfLineSettings(event)" class="lg:col-span-2 bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+              <h3 class="font-headline text-base font-bold text-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-xl">tune</span>
+                <span>بيانات الخط والحدود المالية</span>
+              </h3>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold text-on-surface">اسم / وصف الخط</span>
+                  <input id="vf-line-label-input" type="text" placeholder="مثال: خط 1 كاش رئيسي" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold text-on-surface">رقم المحفظة (فودافون كاش)</span>
+                  <input id="vf-line-number-input" type="tel" dir="ltr" placeholder="010xxxxxxxx" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold text-on-surface">الرصيد الحالي بالمحفظة (ج.م)</span>
+                  <input id="vf-line-balance-input" type="number" step="0.01" min="0" placeholder="0" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold text-on-surface">الحد الشهري المتاح للتحويل (ج.م)</span>
+                  <input id="vf-line-limit-input" type="number" step="0.01" min="0" placeholder="0" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+              </div>
+
+              <div class="flex justify-end pt-2">
+                <button type="submit" class="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-xs shadow-md transition-all">
+                  <span class="material-symbols-outlined text-base">save</span>
+                  <span>حفظ إعدادات الخط</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Line Balances Display -->
+            <div class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+              <div>
+                <span class="text-xs text-on-surface-variant font-medium">الرصيد الفعلي الحالي للخط</span>
+                <p id="vf-line-balance-display" class="font-headline text-3xl font-bold text-on-surface tabular-nums mt-1">0 ج.م</p>
+              </div>
+              <div class="pt-4 border-t border-outline-variant">
+                <span class="text-xs text-on-surface-variant font-medium">الحد الشهري المتبقي</span>
+                <p id="vf-line-limit-display" class="font-headline text-2xl font-bold text-primary-container tabular-nums mt-1">0 ج.م</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Transaction Entry Form -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <h3 class="font-headline text-base font-bold text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-success text-xl">add_circle</span>
+              <span>تسجيل عملية جديدة على هذا الخط</span>
+            </h3>
+
+            <form onsubmit="addVfTransaction(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">نوع العملية</span>
+                <select id="vf-tx-type" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="in">إيداع / استلام (+)</option>
+                  <option value="out">سحب / تحويل (-)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">المبلغ المحول (ج.م)</span>
+                <input id="vf-tx-amount" type="number" step="0.01" min="1" required placeholder="0" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">العمولة المستحقة (ج.م)</span>
+                <input id="vf-tx-commission" type="number" step="0.01" min="0" value="0" placeholder="0" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">ملاحظات / رقم العميل</span>
+                <input id="vf-tx-notes" type="text" placeholder="رقم هاتف العميل أو بيان" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <button type="submit" class="w-full flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-sm shadow-md transition-all">
+                <span class="material-symbols-outlined text-lg">add</span>
+                <span>إضافة العملية</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Line Transactions History Table -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-headline text-base font-bold text-on-surface">سجل معاملات هذا الخط</h3>
+              <button type="button" onclick="ExcelExportEngine.exportVodafoneCashReport(currentVfLine)" class="text-xs text-primary hover:underline flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">download</span>
+                <span>تصدير كشف هذا الخط إكسيل</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-outline-variant">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant text-xs font-semibold border-b border-outline-variant">
+                    <th class="px-4 py-3">نوع العملية</th>
+                    <th class="px-4 py-3">المبلغ</th>
+                    <th class="px-4 py-3">العمولة</th>
+                    <th class="px-4 py-3">ملاحظات</th>
+                    <th class="px-4 py-3">التاريخ والوقت</th>
+                    <th class="px-4 py-3 text-left">حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="vf-transactions-body" class="divide-y divide-outline-variant/40 text-sm"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 3: قسم الشواحن والوصلات (5 تصنيفات فرعية)           -->
+        <!-- ======================================================== -->
+        <div id="view-chargers" class="hidden flex flex-col gap-6">
+          
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-2xl font-bold text-on-surface">قسم الشواحن والوصلات</h1>
+            <p class="font-body text-sm text-on-surface-variant">شواحن كاملة، رؤوس شواحن، ووصلات عريضة وعادية ورفيعة — إضافة بالباركود، بيع سريع، وحذف</p>
+          </div>
+
+          <!-- 5 Subcategories Filter Tabs -->
+          <nav id="chargers-subcat-tabs" class="flex flex-wrap items-center gap-2" aria-label="تصنيفات الشواحن والوصلات"></nav>
+
+          <!-- Add Charger Form -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <h3 class="font-headline text-base font-bold text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-xl">add_box</span>
+              <span>+ إضافة صنف جديد للمخزون</span>
+            </h3>
+
+            <form onsubmit="addChargerItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+              <label class="flex flex-col gap-1.5 lg:col-span-2">
+                <span class="text-xs font-semibold text-on-surface">اسم المنتج</span>
+                <input id="charger-name" type="text" required placeholder="مثال: شاحن سامسونج 25W أصلي" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">التصنيف الفرعي</span>
+                <select id="charger-subcat" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="شاحن">شاحن</option>
+                  <option value="رأس شاحن">رأس شاحن</option>
+                  <option value="وصلة شحن عريضة">وصلة شحن عريضة (Type-C)</option>
+                  <option value="وصلة شحن عادية">وصلة شحن عادية (Micro-USB)</option>
+                  <option value="وصلة شحن رفيعة">وصلة شحن رفيعة (Lightning / Pin)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">باركود المنتج</span>
+                <div class="relative flex items-center">
+                  <span class="absolute right-3 text-on-surface-variant pointer-events-none">
+                    <span class="material-symbols-outlined text-lg">barcode_scanner</span>
+                  </span>
+                  <input id="charger-barcode" type="text" dir="ltr" placeholder="امسح الباركود" class="barcode-field w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface pr-9 pl-3 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">سعر الشراء (ج.م)</span>
+                <input id="charger-cost" type="number" step="0.01" min="0" placeholder="0" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">سعر البيع (ج.م)</span>
+                <input id="charger-price" type="number" step="0.01" min="0" required placeholder="0" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">الكمية</span>
+                <input id="charger-qty" type="number" min="1" required value="1" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <div class="lg:col-span-5 flex justify-end"></div>
+              <button type="submit" class="w-full flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-sm shadow-md transition-all">
+                <span class="material-symbols-outlined text-lg">add</span>
+                <span>إضافة الصنف</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Inventory Table -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <h3 class="font-headline text-base font-bold text-on-surface">قائمة الشواحن والوصلات المسجلة</h3>
+            <div class="overflow-x-auto rounded-xl border border-outline-variant">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant text-xs font-semibold border-b border-outline-variant">
+                    <th class="px-4 py-3">اسم المنتج</th>
+                    <th class="px-4 py-3">التصنيف</th>
+                    <th class="px-4 py-3">الباركود</th>
+                    <th class="px-4 py-3">سعر الشراء</th>
+                    <th class="px-4 py-3">سعر البيع</th>
+                    <th class="px-4 py-3">الرصيد المتاح</th>
+                    <th class="px-4 py-3 text-left">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="chargers-table-body" class="divide-y divide-outline-variant/40 text-sm"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 4: مبيعات التليفونات (Phones Sales & Stock)         -->
+        <!-- ======================================================== -->
+        <div id="view-phones" class="hidden flex flex-col gap-6">
+          
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-2xl font-bold text-on-surface">مبيعات التليفونات</h1>
+            <p class="font-body text-sm text-on-surface-variant">تسجيل الهواتف الجديدة والمستعملة برقم IMEI / الباركود ومتابعة البيع وسجل العملاء</p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <nav id="phones-filter-tabs" class="flex flex-wrap items-center gap-2"></nav>
+
+          <!-- Add Phone Form -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <h3 class="font-headline text-base font-bold text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-xl">phone_iphone</span>
+              <span>+ إضافة جهاز تليفون جديد</span>
+            </h3>
+
+            <form onsubmit="addPhoneItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+              <label class="flex flex-col gap-1.5 lg:col-span-2">
+                <span class="text-xs font-semibold text-on-surface">الماركة والموديل</span>
+                <input id="phone-model" type="text" required placeholder="مثال: Samsung Galaxy A55 128GB" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">رقم IMEI / الباركود</span>
+                <div class="relative flex items-center">
+                  <span class="absolute right-3 text-on-surface-variant pointer-events-none">
+                    <span class="material-symbols-outlined text-lg">barcode_scanner</span>
+                  </span>
+                  <input id="phone-barcode" type="text" dir="ltr" placeholder="امسح IMEI" class="barcode-field w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface pr-9 pl-3 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">الحالة</span>
+                <select id="phone-condition" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="جديد">جديد</option>
+                  <option value="مستعمل">مستعمل</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">سعر التكلفة (ج.م)</span>
+                <input id="phone-cost" type="number" step="0.01" min="0" placeholder="0" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">سعر البيع (ج.م)</span>
+                <input id="phone-price" type="number" step="0.01" min="0" required placeholder="0" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5 lg:col-span-5">
+                <span class="text-xs font-semibold text-on-surface">بيانات العميل / الضمان / ملاحظات</span>
+                <input id="phone-notes" type="text" placeholder="اسم العميل المشتري أو البائع، مدة الضمان، حالة البطارية..." class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <button type="submit" class="w-full flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-sm shadow-md transition-all">
+                <span class="material-symbols-outlined text-lg">add</span>
+                <span>تسجيل الجهاز</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Phones Table -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <h3 class="font-headline text-base font-bold text-on-surface">قائمة أجهزة التليفون</h3>
+            <div class="overflow-x-auto rounded-xl border border-outline-variant">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant text-xs font-semibold border-b border-outline-variant">
+                    <th class="px-4 py-3">الجهاز والملاحظات</th>
+                    <th class="px-4 py-3">الحالة</th>
+                    <th class="px-4 py-3">IMEI / الباركود</th>
+                    <th class="px-4 py-3">التكلفة</th>
+                    <th class="px-4 py-3">سعر البيع</th>
+                    <th class="px-4 py-3">حالة البيع</th>
+                    <th class="px-4 py-3 text-left">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="phones-table-body" class="divide-y divide-outline-variant/40 text-sm"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 5: قسم السماعات (3 تصنيفات فرعية)                   -->
+        <!-- ======================================================== -->
+        <div id="view-headphones" class="hidden flex flex-col gap-6">
+          
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-2xl font-bold text-on-surface">قسم السماعات</h1>
+            <p class="font-body text-sm text-on-surface-variant">سماعات جلدة (In-Ear)، سماعات عضم (Plastic)، وسماعات بلوتوث لاسلكية</p>
+          </div>
+
+          <!-- 3 Subcategories Filter Tabs -->
+          <nav id="headphones-subcat-tabs" class="flex flex-wrap items-center gap-2"></nav>
+
+          <!-- Add Headphone Form -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <h3 class="font-headline text-base font-bold text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-xl">headphones</span>
+              <span>+ إضافة سماعة جديدة</span>
+            </h3>
+
+            <form onsubmit="addHeadphoneItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+              <label class="flex flex-col gap-1.5 lg:col-span-2">
+                <span class="text-xs font-semibold text-on-surface">اسم السماعة</span>
+                <input id="hp-name" type="text" required placeholder="مثال: سماعة بلوتوث Oraimo FreePods 4" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">التصنيف الفرعي</span>
+                <select id="hp-subcat" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="سماعة جلدة">سماعة جلدة (In-Ear)</option>
+                  <option value="سماعة عضم">سماعة عضم (Plastic)</option>
+                  <option value="سماعة بلوتوث">سماعة بلوتوث (Bluetooth)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">باركود المنتج</span>
+                <div class="relative flex items-center">
+                  <span class="absolute right-3 text-on-surface-variant pointer-events-none">
+                    <span class="material-symbols-outlined text-lg">barcode_scanner</span>
+                  </span>
+                  <input id="hp-barcode" type="text" dir="ltr" placeholder="امسح الباركود" class="barcode-field w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface pr-9 pl-3 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">سعر البيع (ج.م)</span>
+                <input id="hp-price" type="number" step="0.01" min="0" required placeholder="0" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">الكمية</span>
+                <input id="hp-qty" type="number" min="1" required value="1" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <div class="lg:col-span-5 flex justify-end"></div>
+              <button type="submit" class="w-full flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-sm shadow-md transition-all">
+                <span class="material-symbols-outlined text-lg">add</span>
+                <span>إضافة السماعة</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Headphones Table -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <h3 class="font-headline text-base font-bold text-on-surface">قائمة السماعات المسجلة</h3>
+            <div class="overflow-x-auto rounded-xl border border-outline-variant">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant text-xs font-semibold border-b border-outline-variant">
+                    <th class="px-4 py-3">اسم السماعة</th>
+                    <th class="px-4 py-3">التصنيف</th>
+                    <th class="px-4 py-3">الباركود</th>
+                    <th class="px-4 py-3">سعر البيع</th>
+                    <th class="px-4 py-3">الرصيد المتاح</th>
+                    <th class="px-4 py-3 text-left">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="headphones-table-body" class="divide-y divide-outline-variant/40 text-sm"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 6: قسم الصبات (3 تصنيفات فرعية)                     -->
+        <!-- ======================================================== -->
+        <div id="view-speakers" class="hidden flex flex-col gap-6">
+          
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-2xl font-bold text-on-surface">قسم الصبات (مكبرات الصوت)</h1>
+            <p class="font-body text-sm text-on-surface-variant">صبات صغيرة، متوسطة، وكبيرة — إضافة بالباركود، بيع سريع، وحذف</p>
+          </div>
+
+          <!-- 3 Subcategories Filter Tabs -->
+          <nav id="speakers-subcat-tabs" class="flex flex-wrap items-center gap-2"></nav>
+
+          <!-- Add Speaker Form -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <h3 class="font-headline text-base font-bold text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-xl">speaker</span>
+              <span>+ إضافة صب جديد</span>
+            </h3>
+
+            <form onsubmit="addSpeakerItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+              <label class="flex flex-col gap-1.5 lg:col-span-2">
+                <span class="text-xs font-semibold text-on-surface">اسم الصب / الموديل</span>
+                <input id="spk-name" type="text" required placeholder="مثال: صب KTS-1265 بلوتوث ملون" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">التصنيف الفرعي</span>
+                <select id="spk-subcat" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="صب صغير">صب صغير</option>
+                  <option value="صب وسط">صب وسط</option>
+                  <option value="صب كبير">صب كبير</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">باركود المنتج</span>
+                <div class="relative flex items-center">
+                  <span class="absolute right-3 text-on-surface-variant pointer-events-none">
+                    <span class="material-symbols-outlined text-lg">barcode_scanner</span>
+                  </span>
+                  <input id="spk-barcode" type="text" dir="ltr" placeholder="امسح الباركود" class="barcode-field w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface pr-9 pl-3 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">سعر البيع (ج.م)</span>
+                <input id="spk-price" type="number" step="0.01" min="0" required placeholder="0" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold text-on-surface">الكمية</span>
+                <input id="spk-qty" type="number" min="1" required value="1" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3.5 py-2.5 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <div class="lg:col-span-5 flex justify-end"></div>
+              <button type="submit" class="w-full flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-sm shadow-md transition-all">
+                <span class="material-symbols-outlined text-lg">add</span>
+                <span>إضافة الصب</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Speakers Table -->
+          <section class="bg-surface-container border border-outline-variant rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
+            <h3 class="font-headline text-base font-bold text-on-surface">قائمة الصبات المسجلة</h3>
+            <div class="overflow-x-auto rounded-xl border border-outline-variant">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant text-xs font-semibold border-b border-outline-variant">
+                    <th class="px-4 py-3">اسم الصب</th>
+                    <th class="px-4 py-3">التصنيف</th>
+                    <th class="px-4 py-3">الباركود</th>
+                    <th class="px-4 py-3">سعر البيع</th>
+                    <th class="px-4 py-3">الرصيد المتاح</th>
+                    <th class="px-4 py-3 text-left">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="speakers-table-body" class="divide-y divide-outline-variant/40 text-sm"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 1: Firebase Configuration (ربط فايربيز)             -->
+  <!-- ======================================================== -->
+  <div id="firebase-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-surface-container border border-outline-variant rounded-2xl max-w-xl w-full p-6 flex flex-col gap-5 shadow-2xl overflow-y-auto max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-amber-400 text-2xl">cloud_sync</span>
+          <div>
+            <h3 class="font-headline text-lg font-bold text-on-surface">إعدادات سحابة فايربيز (Firebase Sync)</h3>
+            <span id="firebase-last-sync" class="text-[11px] text-on-surface-variant block"></span>
+          </div>
+        </div>
+        <button type="button" onclick="closeFirebaseModal()" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <p class="text-xs text-on-surface-variant leading-relaxed">
+        قم بربط النظام بمشروع Firebase Firestore الخاص بك لمزامنة المبيعات والمخزون وخطوط فودافون كاش في الوقت الفعلي عبر جميع الأجهزة والمتصفحات. يمكنك لصق كود Firebase Config JSON مباشرة أو ملء الحقول:
+      </p>
+
+      <form onsubmit="saveFirebaseSettings(event)" class="flex flex-col gap-4">
+        <!-- Paste JSON helper -->
+        <label class="flex flex-col gap-1.5">
+          <span class="text-xs font-semibold text-primary">لصق كائن JSON كامل (اختياري وسريع):</span>
+          <textarea id="fb-json-paste" rows="3" dir="ltr" placeholder='{ "apiKey": "...", "projectId": "...", ... }' class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface p-3 font-mono text-xs focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+        </label>
+
+        <div class="flex items-center gap-2 my-1">
+          <hr class="flex-1 border-outline-variant">
+          <span class="text-[11px] text-on-surface-variant">أو أدخل القيم يدوياً</span>
+          <hr class="flex-1 border-outline-variant">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-semibold text-on-surface">API Key</span>
+            <input id="fb-apikey" type="text" dir="ltr" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3 py-2 font-mono text-xs focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-semibold text-on-surface">Project ID</span>
+            <input id="fb-projectid" type="text" dir="ltr" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3 py-2 font-mono text-xs focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-semibold text-on-surface">Auth Domain</span>
+            <input id="fb-authdomain" type="text" dir="ltr" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3 py-2 font-mono text-xs focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-semibold text-on-surface">Storage Bucket</span>
+            <input id="fb-storagebucket" type="text" dir="ltr" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3 py-2 font-mono text-xs focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-semibold text-on-surface">Messaging Sender ID</span>
+            <input id="fb-msgid" type="text" dir="ltr" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3 py-2 font-mono text-xs focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-semibold text-on-surface">App ID</span>
+            <input id="fb-appid" type="text" dir="ltr" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface px-3 py-2 font-mono text-xs focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-outline-variant flex-wrap gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="handleManualCloudPush()" class="px-3 py-1.5 rounded-xl bg-surface-container-high hover:bg-surface-container text-xs text-on-surface font-medium border border-outline-variant transition-colors">
+              رفع الآن (Push)
+            </button>
+            <button type="button" onclick="handleManualCloudPull()" class="px-3 py-1.5 rounded-xl bg-surface-container-high hover:bg-surface-container text-xs text-on-surface font-medium border border-outline-variant transition-colors">
+              سحب الآن (Pull)
+            </button>
+            <button type="button" onclick="handleDisconnectFirebase()" class="px-3 py-1.5 rounded-xl bg-error/20 hover:bg-error/30 text-error text-xs font-medium transition-colors">
+              قطع الاتصال
+            </button>
+          </div>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-xs shadow-md transition-all">
+            حفظ وبدء المزامنة
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 2: Thermal Receipt Preview (طباعة الفاتورة)         -->
+  <!-- ======================================================== -->
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface-container border border-outline-variant rounded-2xl max-w-md w-full p-6 flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-2 border-b border-outline-variant">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-xl">receipt</span>
+          <h3 class="font-headline text-base font-bold text-on-surface">معاينة إيصال الكاشير الحراري (80mm)</h3>
+        </div>
+        <button type="button" onclick="ReceiptEngine.closeReceiptModal()" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Printable Area -->
+      <div id="receipt-print-area" class="overflow-y-auto max-h-[60vh] py-2"></div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant">
+        <button type="button" onclick="ReceiptEngine.closeReceiptModal()" class="px-4 py-2 rounded-xl bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-semibold">
+          إغلاق
+        </button>
+        <button type="button" onclick="ReceiptEngine.printCurrentReceipt()" class="flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-sm shadow-md transition-all">
+          <span class="material-symbols-outlined text-lg">print</span>
+          <span>طباعة الفاتورة الآن</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 3: Universal Confirmation Modal (تأكيد الحذف)      -->
+  <!-- ======================================================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface-container border border-outline-variant rounded-2xl max-w-sm w-full p-6 flex flex-col gap-4 shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-error-container text-on-error-container flex items-center justify-center mx-auto">
+        <span class="material-symbols-outlined text-2xl">warning</span>
+      </div>
+      <div class="text-center flex flex-col gap-1.5">
+        <h4 id="confirm-modal-title" class="font-headline text-lg font-bold text-on-surface">تأكيد الإجراء</h4>
+        <p id="confirm-modal-message" class="text-xs text-on-surface-variant leading-relaxed">هل تريد الاستمرار في هذا الإجراء؟</p>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button type="button" onclick="closeConfirmModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-container transition-colors">
+          إلغاء
+        </button>
+        <button type="button" onclick="executeConfirmAction()" class="flex-1 px-4 py-2.5 rounded-xl bg-error hover:bg-error/90 text-white text-xs font-bold shadow-md transition-all">
+          تأكيد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Floating Toast Notification -->
+  <div id="global-toast" class="hidden fixed bottom-6 left-6 z-50 px-5 py-3 rounded-xl shadow-2xl font-body text-sm transition-all duration-300"></div>
+
+  <!-- Application Modular Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/firebase-sync.js"></script>
+  <script src="js/barcode.js"></script>
+  <script src="js/receipt.js"></script>
+  <script src="js/excel-export.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
