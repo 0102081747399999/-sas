@@ -4,7 +4,36 @@ const path = require('path');
 
 const PORT = 5050;
 const server = http.createServer((req, res) => {
-  let safePath = path.normalize(decodeURI(req.url.split('?')[0])).replace(/^(\.\.[\/\\])+/, '');
+  const urlPath = req.url.split('?')[0];
+
+  // API endpoints fallback for offline / local mode
+  if (urlPath === '/api/recent-sms') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify([]));
+    return;
+  }
+  if (urlPath === '/api/network-info') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ urls: [`http://localhost:${PORT}`] }));
+    return;
+  }
+  if (urlPath === '/api/pos-data') {
+    if (req.method === 'POST') {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ success: true }));
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({}));
+    return;
+  }
+  if (urlPath === '/api/clear-sms') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ success: true }));
+    return;
+  }
+
+  let safePath = path.normalize(decodeURI(urlPath)).replace(/^(\.\.[\/\\])+/, '');
   let filePath = path.join(__dirname, safePath);
 
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {

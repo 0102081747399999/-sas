@@ -4,23 +4,39 @@
  */
 
 const FIREBASE_CONFIG_KEY = 'central_pos_firebase_config';
+
+// Built-in Default Firebase Configuration (Provided by user)
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB6Cr9o4ftfU68E-ILghHRxzB3Erbo89s4",
+  authDomain: "ewew-d763b.firebaseapp.com",
+  projectId: "ewew-d763b",
+  storageBucket: "ewew-d763b.firebasestorage.app",
+  messagingSenderId: "914453183580",
+  appId: "1:914453183580:web:34b2f60a7bc32cfe51ba99"
+};
+
 let firebaseApp = null;
 let firestoreDb = null;
 let unsubscribeFirestore = null;
-let syncStatus = 'offline'; // 'offline', 'connecting', 'connected', 'syncing', 'error'
 
 const FirebaseSync = {
-  status: 'offline',
+  status: 'offline', // 'offline', 'connecting', 'connected', 'syncing', 'error'
   lastSync: null,
 
-  // Load saved config
+  // Load saved config or return project default
   getConfig() {
     try {
       const raw = localStorage.getItem(FIREBASE_CONFIG_KEY);
-      return raw ? JSON.parse(raw) : null;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.apiKey && parsed.projectId) {
+          return parsed;
+        }
+      }
     } catch (e) {
-      return null;
+      console.warn('Error reading config from localStorage', e);
     }
+    return DEFAULT_FIREBASE_CONFIG;
   },
 
   // Save config
@@ -32,7 +48,7 @@ const FirebaseSync = {
     }
   },
 
-  // Remove config
+  // Remove config (resets to default)
   removeConfig() {
     localStorage.removeItem(FIREBASE_CONFIG_KEY);
     this.disconnect();
@@ -51,7 +67,7 @@ const FirebaseSync = {
     if (status === 'connected') {
       badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-success/20 border border-success/40 text-on-surface text-label-sm cursor-pointer hover:bg-success/30 transition-all';
       if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-success animate-pulse-sync';
-      if (text) text.textContent = 'سحابة فايربيز: متصل ومزامن';
+      if (text) text.textContent = 'سحابة فايربيز: متصل ومزامن (ewew-d763b)';
     } else if (status === 'syncing') {
       badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-on-surface text-label-sm cursor-pointer hover:bg-primary/30 transition-all';
       if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-primary animate-spin';
@@ -59,7 +75,7 @@ const FirebaseSync = {
     } else if (status === 'error') {
       badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-error/20 border border-error/40 text-on-surface text-label-sm cursor-pointer hover:bg-error/30 transition-all';
       if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-error';
-      if (text) text.textContent = 'خطأ في اتصال فايربيز';
+      if (text) text.textContent = 'خطأ في اتصال فايربيز: ' + (message || '');
     } else {
       badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant text-label-sm cursor-pointer hover:bg-surface-container-high transition-all';
       if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
@@ -89,7 +105,7 @@ const FirebaseSync = {
         return false;
       }
 
-      // Initialize or get existing app
+      // Initialize or reuse app
       if (!firebase.apps.length) {
         firebaseApp = firebase.initializeApp(config);
       } else {
@@ -98,11 +114,11 @@ const FirebaseSync = {
 
       firestoreDb = firebase.firestore();
 
-      // Enable offline persistence if possible
+      // Enable offline persistence
       try {
         await firestoreDb.enablePersistence({ synchronizeTabs: true });
       } catch (err) {
-        // Persistence can fail if already enabled or multiple tabs
+        // Can be already enabled or multi-tab
       }
 
       // Setup Realtime Listener on Central Document
@@ -117,13 +133,18 @@ const FirebaseSync = {
           const cloudData = doc.data();
           const localStore = window.StoreEngine.loadStore();
 
-          // Only update if cloud has newer timestamp
+          // Only update if cloud has newer timestamp or local is not updated
           if (!localStore.lastUpdated || (cloudData.lastUpdated && cloudData.lastUpdated > localStore.lastUpdated)) {
             console.log('Received newer updates from Firebase Cloud Sync');
-            window.StoreEngine.saveStore(cloudData, false); // Don't bounce back
+            // Merge with empty defaults so no fields are missing
+            const merged = Object.assign(window.StoreEngine.createEmptyStore(), cloudData);
+            window.StoreEngine.saveStore(merged, false); // Don't bounce back
             this.lastSync = Date.now();
             this.updateStatusUI('connected');
-            window.dispatchEvent(new CustomEvent('pos-cloud-synced', { detail: cloudData }));
+            window.dispatchEvent(new CustomEvent('pos-cloud-synced', { detail: merged }));
+          } else if (localStore.lastUpdated && (!cloudData.lastUpdated || localStore.lastUpdated > cloudData.lastUpdated)) {
+            // Local store is newer, push to cloud
+            this.pushToCloud(localStore);
           }
         } else {
           // Document does not exist yet, push current local store
@@ -188,10 +209,11 @@ const FirebaseSync = {
     const doc = await docRef.get();
     if (doc.exists) {
       const cloudData = doc.data();
-      window.StoreEngine.saveStore(cloudData, false);
+      const merged = Object.assign(window.StoreEngine.createEmptyStore(), cloudData);
+      window.StoreEngine.saveStore(merged, false);
       this.lastSync = Date.now();
       this.updateStatusUI('connected');
-      return cloudData;
+      return merged;
     } else {
       throw new Error('لا توجد بيانات مخزنة على السحابة بعد.');
     }
@@ -200,7 +222,7 @@ const FirebaseSync = {
 
 window.FirebaseSync = FirebaseSync;
 
-// Auto-init on load if config exists
+// Auto-init on load
 window.addEventListener('DOMContentLoaded', () => {
   FirebaseSync.init();
 });
