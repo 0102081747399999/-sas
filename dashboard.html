@@ -3152,10 +3152,6 @@ function resetAllVodafoneLines() {
       setDoc(doc(db, "vodafone_lines", `line_${i}`), lines[i - 1], { merge: true }).catch(console.warn);
     }
   }
-}).catch(console.warn);
-    }
-  }
-  return lines;
 }
 
 // ==========================================
@@ -4913,7 +4909,7 @@ function setupBannerSlider() {
 // INITIALIZATION
 // ==========================================
 
-window.addEventListener('DOMContentLoaded', () => {
+function startApp() {
   initTheme();
   initRealtimeSync();
   startLiveClock();
@@ -4940,7 +4936,13 @@ window.addEventListener('DOMContentLoaded', () => {
 
   renderCurrentView();
   updateGlobalHeaderBadges();
-});
+}
+
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', startApp);
+} else {
+  startApp();
+}
 
 // ==========================================
 // ROUTING & VIEW NAVIGATION
@@ -5039,12 +5041,6 @@ function renderCurrentView() {
     case 'cables-inventory':
       renderCablesPage();
       break;
-    case 'headphones-audio':
-      renderHeadphonesPage();
-      break;
-    case 'speakers-sound':
-      renderSpeakersPage();
-      break;
     case 'phones-sales-inventory':
       renderPhonesPage();
       break;
@@ -5053,9 +5049,6 @@ function renderCurrentView() {
       break;
     case 'accessories-inventory':
       renderAccessoriesPage();
-      break;
-    case :
-      renderSmsSyncHub();
       break;
     default:
       renderDashboard();
