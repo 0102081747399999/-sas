@@ -210,17 +210,12 @@
         <a href="javascript:void(0)" data-path="vodafone-monitor" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-300 hover:bg-navy-card hover:text-sky-400 transition-colors text-xs font-bold bg-blue-600/10 border border-blue-500/25">
           <span class="material-symbols-outlined text-lg text-sky-400">query_stats</span>
           <span class="flex-1">متابعة فودافون كاش ★</span>
-          <span class="px-1.5 py-0.5 rounded text-[10px] bg-blue-500/20 text-sky-300 font-bold">18 خط</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] bg-blue-500/20 text-sky-300 font-bold">5 خطوط</span>
         </a>
 
         <a href="javascript:void(0)" data-path="vodafone-cash-wallets" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-300 hover:bg-navy-card hover:text-sky-accent transition-colors">
           <span class="material-symbols-outlined text-xl text-slate-400">account_balance_wallet</span>
-          <span class="font-body-md text-sm">محافظ فودافون كاش (18 خط)</span>
-        </a>
-
-        <a href="javascript:void(0)" data-path="sms-sync-hub" class="flex items-center gap-3 px-4 py-2 rounded-lg text-slate-300 hover:bg-navy-card hover:text-emerald-400 transition-colors text-xs font-bold">
-          <span class="material-symbols-outlined text-lg text-emerald-400">mark_email_read</span>
-          <span>ربط رسائل الهاتف (SMS كاش)</span>
+          <span class="font-body-md text-sm">محافظ فودافون كاش (5 خطوط)</span>
         </a>
 
         <button onclick="window.openOpeningCashModal()" class="w-full flex items-center justify-between px-4 py-2 rounded-lg text-slate-400 hover:bg-navy-card hover:text-emerald-400 transition-colors text-xs cursor-pointer">
@@ -243,11 +238,6 @@
           <span class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/20 text-sky-300 font-bold">مخزن فقط</span>
         </a>
 
-        <a href="javascript:void(0)" data-path="headphones-audio" class="flex items-center gap-3 px-4 py-2 rounded-lg text-slate-300 hover:bg-navy-card hover:text-sky-400 transition-colors text-xs font-bold">
-          <span class="material-symbols-outlined text-lg text-slate-400">headphones</span>
-          <span>مخزن السماعات والصوتيات</span>
-        </a>
-
         <a href="javascript:void(0)" data-path="chargers-inventory" class="flex items-center gap-3 px-4 py-2 rounded-lg text-slate-300 hover:bg-navy-card hover:text-sky-400 transition-colors text-xs font-bold">
           <span class="material-symbols-outlined text-lg text-slate-400">power</span>
           <span>مخزن الشواحن</span>
@@ -256,11 +246,6 @@
         <a href="javascript:void(0)" data-path="cables-inventory" class="flex items-center gap-3 px-4 py-2 rounded-lg text-slate-300 hover:bg-navy-card hover:text-sky-400 transition-colors text-xs font-bold">
           <span class="material-symbols-outlined text-lg text-slate-400">cable</span>
           <span>مخزن الوصلات والكابلات</span>
-        </a>
-
-        <a href="javascript:void(0)" data-path="speakers-sound" class="flex items-center gap-3 px-4 py-2 rounded-lg text-slate-300 hover:bg-navy-card hover:text-sky-400 transition-colors text-xs font-bold">
-          <span class="material-symbols-outlined text-lg text-slate-400">speaker</span>
-          <span>مخزن الصبات والمكبرات</span>
         </a>
 
         <a href="javascript:void(0)" data-path="phones-sales-inventory" class="flex items-center gap-3 px-4 py-2 rounded-lg text-slate-300 hover:bg-navy-card hover:text-sky-400 transition-colors text-xs font-bold">
@@ -452,7 +437,7 @@
               <!-- تفاصيل الأقسام والخدمات -->
               <div class="flex items-center gap-2 flex-wrap text-xs text-slate-300 font-medium">
                 <span class="px-2.5 py-0.5 rounded-lg bg-slate-800/80 border border-slate-700/60 text-sky-300 flex items-center gap-1">
-                  ⚡ 18 محفظة فودافون كاش
+                  ⚡ 5 محافظ فودافون كاش
                 </span>
                 <span class="px-2.5 py-0.5 rounded-lg bg-slate-800/80 border border-slate-700/60 text-sky-300 flex items-center gap-1">
                   📦 مخازن البضاعة والأصناف بالباركود (مخازن فقط)
@@ -461,7 +446,7 @@
                   ⚡ درج نقدية تلقائي
                 </span>
                 <span class="text-slate-400 text-[11px] hidden md:inline">
-                  (شواحن • وصلات • سماعات • صبات • تليفونات • جرابات)
+                  (شواحن • وصلات • تليفونات • جرابات • إكسسوارات)
                 </span>
               </div>
             </div>
@@ -486,7 +471,7 @@
         </div>
 
         <!-- Dashboard KPI Summary Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg flex flex-col gap-1 backdrop-blur-md hover:border-slate-700 transition-all text-white">
             <span class="text-xs text-on-surface-variant font-bold flex items-center gap-1.5">
               <span class="material-symbols-outlined text-blue-400 text-base">inventory_2</span>
@@ -494,6 +479,26 @@
             </span>
             <span id="stat-dash-stock-total" class="font-numeric-table font-bold text-2xl text-on-surface">0</span>
             <span class="text-[11px] text-on-surface-variant">جميع الأقسام مسجلة</span>
+          </div>
+
+          <!-- إجمالي البضاعة بسعر الشراء -->
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30 shadow-lg flex flex-col gap-1 backdrop-blur-md hover:border-amber-500/60 transition-all text-white bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/20">
+            <span class="text-xs text-amber-300 font-bold flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-amber-400 text-base">shopping_cart_checkout</span>
+              <span>إجمالي البضاعة بسعر الشراء</span>
+            </span>
+            <span id="stat-dash-stock-buy-value" class="font-numeric-table font-bold text-2xl text-amber-400">0.00 ج.م</span>
+            <span class="text-[11px] text-slate-400">تكلفة ورأس مال البضاعة</span>
+          </div>
+
+          <!-- إجمالي قيمة البضاعة بسعر البيع -->
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30 shadow-lg flex flex-col gap-1 backdrop-blur-md hover:border-emerald-500/60 transition-all text-white bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/20">
+            <span class="text-xs text-emerald-300 font-bold flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-emerald-400 text-base">payments</span>
+              <span>إجمالي قيمة البضاعة بسعر البيع</span>
+            </span>
+            <span id="stat-dash-stock-sell-value" class="font-numeric-table font-bold text-2xl text-emerald-400">0.00 ج.م</span>
+            <span class="text-[11px] text-slate-400">القيمة الإجمالية عند البيع</span>
           </div>
 
           <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg flex flex-col gap-1 backdrop-blur-md hover:border-slate-700 transition-all text-white">
@@ -508,10 +513,10 @@
           <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg flex flex-col gap-1 backdrop-blur-md hover:border-slate-700 transition-all text-white">
             <span class="text-xs text-on-surface-variant font-bold flex items-center gap-1.5">
               <span class="material-symbols-outlined text-sky-500 text-base">account_balance_wallet</span>
-              <span>أرصدة الـ 18 خط</span>
+              <span>أرصدة الـ 5 خطوط</span>
             </span>
-            <span class="font-numeric-table font-bold text-2xl text-sky-400">0.00 ج.م</span>
-            <span class="text-[11px] text-emerald-400 font-bold">الخطوط مفيش فيها فلوس (0.00)</span>
+            <span id="stat-dash-vodafone-balance" class="font-numeric-table font-bold text-2xl text-sky-400">0.00 ج.م</span>
+            <span class="text-[11px] text-emerald-400 font-bold">5 خطوط فودافون كاش</span>
           </div>
 
           <div onclick="window.openLowStockModal()" class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg flex flex-col gap-1 cursor-pointer hover:border-amber-500/60 hover:shadow-xl transition-all group backdrop-blur-md text-white" title="انقر لعرض قائمة النواقص التفصيلية والتوريد الفوري">
@@ -523,7 +528,7 @@
               <span class="text-[10px] text-amber-500 font-bold bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30">عرض الكشف 🔍</span>
             </div>
             <span id="stat-dash-low-stock" class="font-numeric-table font-bold text-2xl text-amber-400">0</span>
-            <span class="text-[11px] text-on-surface-variant">أصناف خرجت من المخزن وتحتاج توريد</span>
+            <span class="text-[11px] text-on-surface-variant">أصناف تحتاج توريد</span>
           </div>
         </div>
 
@@ -558,7 +563,7 @@
               <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-xl">query_stats</span>
               </div>
-              <span class="font-bold text-xs text-white">إدارة الـ 18 خط كاش</span>
+              <span class="font-bold text-xs text-white">إدارة الـ 5 خطوط كاش</span>
               <span class="text-[10px] text-slate-400">الأرصدة والعمولات</span>
             </button>
 
@@ -607,9 +612,9 @@
             <div class="flex items-center justify-between pb-2 border-b border-outline-variant/20">
               <h3 class="font-bold text-sm text-on-surface flex items-center gap-2">
                 <span class="material-symbols-outlined text-sky-500 text-lg">account_balance_wallet</span>
-                <span>آخر حركات الكاش والـ 18 خط</span>
+                <span>آخر حركات الكاش والـ 5 خطوط</span>
               </h3>
-              <button onclick="window.navigateTo('vodafone-cash-wallets')" class="text-xs text-sky-500 hover:underline font-bold">عرض الـ 18 خط</button>
+              <button onclick="window.navigateTo('vodafone-cash-wallets')" class="text-xs text-sky-500 hover:underline font-bold">عرض الـ 5 خطوط</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-right text-xs">
@@ -646,7 +651,7 @@
             </div>
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="font-bold text-on-surface text-lg">متابعة فودافون كاش (18 خط مستقل وأجهزة الهواتف)</h2>
+                <h2 class="font-bold text-on-surface text-lg">متابعة فودافون كاش (5 خطوط مستقلة وأجهزة الهواتف)</h2>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-sky-400 border border-sky-500/30">لوحة الرقابة والعمليات اليومية</span>
               </div>
               <p class="text-xs text-on-surface-variant mt-0.5">متابعة إجمالي التحويلات والإيداعات، حالة الـ 18 جهاز وهاتف محمول، وسجل العمليات الكامل مع التعديل والحذف</p>
@@ -656,7 +661,7 @@
           <div class="flex items-center gap-2 flex-wrap">
             <button onclick="window.navigateTo('vodafone-cash-wallets')" class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer">
               <span class="material-symbols-outlined text-sm">account_balance_wallet</span>
-              <span>كونسول الـ 18 خط</span>
+              <span>كونسول الـ 5 خطوط</span>
             </button>
             <button onclick="window.openAllLinesModal()" class="px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant/40 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer">
               <span class="material-symbols-outlined text-sm text-sky-400">devices</span>
@@ -716,14 +721,14 @@
           <!-- KPI 4: الرصيد الكلي في جميع المحافظ -->
           <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg flex flex-col justify-between gap-2 backdrop-blur-md hover:border-slate-700 transition-all text-white">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-on-surface-variant">الرصيد الكلي بالمحافظ (18 خط):</span>
+              <span class="text-xs font-bold text-on-surface-variant">الرصيد الكلي بالمحافظ (5 خطوط):</span>
               <div class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
                 <span class="material-symbols-outlined text-lg">account_balance_wallet</span>
               </div>
             </div>
             <div>
               <span id="vm-total-balance-val" class="font-numeric-table font-black text-2xl text-on-surface block">0.00 ج.م</span>
-              <span id="vm-total-devices-count" class="text-[11px] text-emerald-400 font-bold mt-0.5 block">18 هاتف وخط متصل 🟢</span>
+              <span id="vm-total-devices-count" class="text-[11px] text-emerald-400 font-bold mt-0.5 block">5 هواتف وخطوط متصلة 🟢</span>
             </div>
           </div>
         </div>
@@ -733,7 +738,7 @@
           <div class="flex items-center justify-between pb-2 border-b border-outline-variant/20 flex-wrap gap-2">
             <div class="flex items-center gap-2">
               <span class="material-symbols-outlined text-blue-400 text-xl">devices</span>
-              <h3 class="font-bold text-sm text-on-surface">الـ 18 خط والأجهزة المحمولة المربوطة بها (كل خط جهاز مستقل)</h3>
+              <h3 class="font-bold text-sm text-on-surface">الـ 5 خطوط والأجهزة المحمولة المربوطة بها (كل خط جهاز مستقل)</h3>
             </div>
             <span class="text-xs text-on-surface-variant">كل خط معزول 100% ولا تتداخل عملياته مع أي خط آخر</span>
           </div>
@@ -764,25 +769,12 @@
             <div>
               <label class="block text-[11px] font-bold text-on-surface-variant mb-1">الخط:</label>
               <select id="vm-filter-line-select" onchange="window.setVodafoneMonitorFilterLine(this.value)" class="w-full bg-surface-container text-on-surface rounded-lg px-2.5 py-1.5 text-xs font-bold border border-outline-variant/30 focus:outline-none">
-                <option value="all">جميع الخطوط (1 - 18)</option>
+                <option value="all">جميع الخطوط (1 - 5)</option>
                 <option value="1">خط 1</option>
                 <option value="2">خط 2</option>
                 <option value="3">خط 3</option>
                 <option value="4">خط 4</option>
                 <option value="5">خط 5</option>
-                <option value="6">خط 6</option>
-                <option value="7">خط 7</option>
-                <option value="8">خط 8</option>
-                <option value="9">خط 9</option>
-                <option value="10">خط 10</option>
-                <option value="11">خط 11</option>
-                <option value="12">خط 12</option>
-                <option value="13">خط 13</option>
-                <option value="14">خط 14</option>
-                <option value="15">خط 15</option>
-                <option value="16">خط 16</option>
-                <option value="17">خط 17</option>
-                <option value="18">خط 18</option>
               </select>
             </div>
 
@@ -854,7 +846,7 @@
             </div>
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="font-bold text-on-surface text-lg">محافظ فودافون كاش (18 خط مستقل بالكامل)</h2>
+                <h2 class="font-bold text-on-surface text-lg">محافظ فودافون كاش (5 خطوط مستقلة بالكامل)</h2>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">الخطوط مفيش فيها فلوس (0.00 ج.م)</span>
               </div>
               <p class="text-xs text-on-surface-variant mt-0.5">كل خط مربوط برقم هاتف وتستقبل رسائل الكاش تلقائياً على السيستم</p>
@@ -870,11 +862,7 @@
               <span class="material-symbols-outlined text-sm">mark_email_read</span>
               <span>📩 قراءة رسالة كاش (SMS)</span>
             </button>
-            <button onclick="window.navigateTo('sms-sync-hub')" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white hover:bg-sky-500 text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
-              <span class="material-symbols-outlined text-sm">phonelink_ring</span>
-              <span>📱 ربط الهواتف بالسيستم</span>
-            </button>
-          </div>
+            </div>
         </div>
 
         <!-- 18 Lines Quick Selector Strip (1 to 18) -->
@@ -882,12 +870,12 @@
           <div class="flex items-center justify-between flex-wrap gap-2">
             <span class="text-xs font-bold text-on-surface-variant flex items-center gap-1.5">
               <span class="material-symbols-outlined text-sm text-sky-400">dialpad</span>
-              اختر أحد الخطوط الـ 18 (يظهر اسم ورقم كل خط):
+              اختر أحد الخطوط الـ 5 (يظهر اسم ورقم كل خط):
             </span>
             <div class="flex items-center gap-2">
               <button onclick="window.openAllLinesModal()" class="px-3 py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant/40 text-xs font-bold flex items-center gap-1 cursor-pointer">
                 <span class="material-symbols-outlined text-sm text-blue-400">edit_note</span>
-                <span>تعديل أرقام الـ 18 خط دفعة واحدة</span>
+                <span>تعديل أرقام الـ 5 خطوط دفعة واحدة</span>
               </button>
               <span id="voda-kpi-today-tx-count" class="text-xs font-numeric-table font-bold text-on-surface-variant">0 عمليات اليوم</span>
             </div>
@@ -1223,131 +1211,9 @@
 
       </section>
 
-      <!-- ==========================================
-           VIEW 5: HEADPHONES INVENTORY (مخزن السماعات والصوتيات)
-           ========================================== -->
-      <section id="view-headphones-audio" class="hidden flex flex-col gap-6">
-        <div class="bg-slate-900/90 p-5 rounded-2xl shadow-xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4 backdrop-blur-md text-white">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0 shadow-sm">
-              <span class="material-symbols-outlined text-2xl">headphones</span>
-            </div>
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="font-bold text-on-surface text-lg">مخزن السماعات والصوتيات</h2>
-                <span id="headphones-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-sky-400 border border-sky-500/30">0 أصناف</span>
-              </div>
-              <p class="text-xs text-on-surface-variant mt-0.5">سماعات بلوتوث، جلدة، وعظم - إدارة المخزون والكميات والأسعار</p>
-            </div>
-          </div>
-          <button onclick="window.openAddProductModal('headphones')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white font-bold text-xs shadow-md shadow-blue-950/40 flex items-center gap-2 transition-all cursor-pointer">
-            <span class="material-symbols-outlined text-lg">add_box</span>
-            <span>+ إضافة سماعة جديدة</span>
-          </button>
-        </div>
+      <!-- VIEW 5 (Removed per user request) -->
 
-        <!-- INVENTORY CONTAINER (مخزن فقط) -->
-        <div id="headphones-inventory-container" class="flex flex-col gap-4">
-          <div class="flex items-center gap-2 flex-wrap">
-            <button onclick="window.setHeadphoneTab('all')" data-headphone-tab="all" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-primary text-white shadow-sm ring-1 ring-blue-500/40 cursor-pointer">الكل</button>
-            <button onclick="window.setHeadphoneTab('silicone')" data-headphone-tab="silicone" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant/30 cursor-pointer">سماعة جلدة (In-Ear)</button>
-            <button onclick="window.setHeadphoneTab('classic')" data-headphone-tab="classic" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant/30 cursor-pointer">سماعة عظم (Classic)</button>
-            <button onclick="window.setHeadphoneTab('bluetooth')" data-headphone-tab="bluetooth" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant/30 cursor-pointer">سماعة بلوتوث (Wireless)</button>
-          </div>
-
-          <div class="bg-slate-900/90 rounded-2xl shadow-xl border border-slate-800 overflow-hidden flex flex-col backdrop-blur-md text-white">
-            <div class="p-4 border-b border-outline-variant/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="relative flex-1 max-w-sm">
-                <span class="material-symbols-outlined absolute right-3 top-2.5 text-slate-400 text-lg">search</span>
-                <input type="text" id="headphones-search-input" oninput="renderHeadphonesPage()" placeholder="بحث بالاسم أو الكود (مثال: 70)..." class="w-full bg-surface-container-low text-on-surface rounded-xl pr-10 pl-4 py-2 text-xs border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary"/>
-              </div>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-right text-sm">
-                <thead class="bg-surface-container-low text-on-surface-variant border-b border-outline-variant/20 text-xs">
-                  <tr>
-                    <th class="py-3 px-4 font-bold">الكود / الباركود</th>
-                    <th class="py-3 px-4 font-bold">اسم السماعة والموديل</th>
-                    <th class="py-3 px-4 font-bold">النوع</th>
-                    <th class="py-3 px-4 font-bold">سعر البيع</th>
-                    <th class="py-3 px-4 font-bold">الكمية بالمخزن</th>
-                    <th class="py-3 px-4 font-bold">تاريخ التوريد / الإضافة</th>
-                    <th class="py-3 px-4 font-bold text-center">إجراءات سريعة</th>
-                  </tr>
-                </thead>
-                <tbody id="headphones-table-body" class="divide-y divide-outline-variant/10 text-xs">
-                  <!-- Populated by JS -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- ==========================================
-           VIEW 6: SPEAKERS INVENTORY (مخزن الصبات والمكبرات)
-           ========================================== -->
-      <section id="view-speakers-sound" class="hidden flex flex-col gap-6">
-        <div class="bg-slate-900/90 p-5 rounded-2xl shadow-xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4 backdrop-blur-md text-white">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0 shadow-sm">
-              <span class="material-symbols-outlined text-2xl">speaker</span>
-            </div>
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="font-bold text-on-surface text-lg">مخزن الصبات والمكبرات</h2>
-                <span id="speakers-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-sky-400 border border-sky-500/30">0 صبات</span>
-              </div>
-              <p class="text-xs text-on-surface-variant mt-0.5">صبات بلوتوث ومكبرات صوت حسب الحجم - إدارة المخزون والكميات والأسعار</p>
-            </div>
-          </div>
-          <button onclick="window.openAddProductModal('speakers')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white font-bold text-xs shadow-md shadow-blue-950/40 flex items-center gap-2 transition-all cursor-pointer">
-            <span class="material-symbols-outlined text-lg">add_box</span>
-            <span>+ إضافة صب جديد</span>
-          </button>
-        </div>
-
-        <!-- INVENTORY CONTAINER (مخزن فقط) -->
-        <div id="speakers-inventory-container" class="flex flex-col gap-4">
-          <div class="flex items-center gap-2 flex-wrap">
-            <button onclick="window.setSpeakerTab('all')" data-speaker-tab="all" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-primary text-white shadow-sm ring-1 ring-blue-500/40 cursor-pointer">الكل</button>
-            <button onclick="window.setSpeakerTab('small')" data-speaker-tab="small" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant/30 cursor-pointer">صب صغير</button>
-            <button onclick="window.setSpeakerTab('medium')" data-speaker-tab="medium" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant/30 cursor-pointer">صب وسط</button>
-            <button onclick="window.setSpeakerTab('large')" data-speaker-tab="large" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant/30 cursor-pointer">صب كبير</button>
-          </div>
-
-          <div class="bg-slate-900/90 rounded-2xl shadow-xl border border-slate-800 overflow-hidden flex flex-col backdrop-blur-md text-white">
-            <div class="p-4 border-b border-outline-variant/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="relative flex-1 max-w-sm">
-                <span class="material-symbols-outlined absolute right-3 top-2.5 text-slate-400 text-lg">search</span>
-                <input type="text" id="speakers-search-input" oninput="renderSpeakersPage()" placeholder="بحث بالاسم أو الكود..." class="w-full bg-surface-container-low text-on-surface rounded-xl pr-10 pl-4 py-2 text-xs border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary"/>
-              </div>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-right text-sm">
-                <thead class="bg-surface-container-low text-on-surface-variant border-b border-outline-variant/20 text-xs">
-                  <tr>
-                    <th class="py-3 px-4 font-bold">الكود / الباركود</th>
-                    <th class="py-3 px-4 font-bold">اسم الصب والموديل</th>
-                    <th class="py-3 px-4 font-bold">الحجم</th>
-                    <th class="py-3 px-4 font-bold">سعر البيع</th>
-                    <th class="py-3 px-4 font-bold">الكمية بالمخزن</th>
-                    <th class="py-3 px-4 font-bold">تاريخ التوريد / الإضافة</th>
-                    <th class="py-3 px-4 font-bold text-center">إجراءات سريعة</th>
-                  </tr>
-                </thead>
-                <tbody id="speakersTableBody" class="divide-y divide-outline-variant/10 text-xs">
-                  <!-- Populated by JS -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-      </section>
+      <!-- VIEW 6 (Removed per user request) -->
 
       <!-- ==========================================
            VIEW 7: PHONES INVENTORY (مخزن التليفونات)
@@ -1398,7 +1264,6 @@
                     <th class="py-3 px-4 font-bold">IMEI / الكود</th>
                     <th class="py-3 px-4 font-bold">الهاتف والموديل</th>
                     <th class="py-3 px-4 font-bold">المواصفات (الذاكرة واللون)</th>
-                    <th class="py-3 px-4 font-bold">رقم الهاتف المرتبط</th>
                     <th class="py-3 px-4 font-bold">سعر البيع</th>
                     <th class="py-3 px-4 font-bold">الحالة</th>
                     <th class="py-3 px-4 font-bold">تاريخ الإضافة</th>
@@ -1767,8 +1632,6 @@
                 <option value="phones">التليفونات</option>
                 <option value="chargers">الشواحن</option>
                 <option value="cables">الوصلات</option>
-                <option value="headphones">السماعات</option>
-                <option value="speakers">الصبات</option>
                 <option value="covers">الجرابات</option>
                 <option value="accessories">الإكسسوارات</option>
                 <option value="manual">المخزن اليدوي</option>
@@ -1835,7 +1698,7 @@
     </button>
     <button onclick="window.navigateTo('vodafone-cash-wallets')" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-sky-400 cursor-pointer">
       <span class="material-symbols-outlined text-xl">account_balance_wallet</span>
-      <span class="text-[10px] font-bold">الـ 18 خط</span>
+      <span class="text-[10px] font-bold">الـ 5 خطوط</span>
     </button>
     <button onclick="window.openMobileCategoryMenu()" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-sky-400 cursor-pointer">
       <span class="material-symbols-outlined text-xl">inventory_2</span>
@@ -2114,10 +1977,8 @@
 
           <div class="flex items-center gap-1.5 overflow-x-auto pb-1 shrink-0 text-xs font-bold">
             <button onclick="window.setPOSCatalogCategory('all')" data-pos-cat="all" class="px-3 py-1.5 rounded-lg bg-primary text-white shrink-0 cursor-pointer">الكل</button>
-            <button onclick="window.setPOSCatalogCategory('headphones')" data-pos-cat="headphones" class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface shrink-0 cursor-pointer">سماعات</button>
             <button onclick="window.setPOSCatalogCategory('chargers')" data-pos-cat="chargers" class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface shrink-0 cursor-pointer">شواحن</button>
             <button onclick="window.setPOSCatalogCategory('cables')" data-pos-cat="cables" class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface shrink-0 cursor-pointer">وصلات</button>
-            <button onclick="window.setPOSCatalogCategory('speakers')" data-pos-cat="speakers" class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface shrink-0 cursor-pointer">صبات</button>
             <button onclick="window.setPOSCatalogCategory('phones')" data-pos-cat="phones" class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface shrink-0 cursor-pointer">تليفونات</button>
             <button onclick="window.setPOSCatalogCategory('covers')" data-pos-cat="covers" class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface shrink-0 cursor-pointer">جرابات</button>
           </div>
@@ -2209,10 +2070,8 @@
           <div>
             <label class="block text-xs font-bold text-on-surface-variant mb-1">القسم الرئيسي *</label>
             <select id="prod-category" class="w-full bg-surface-container-low text-on-surface rounded-xl px-3 py-2 text-xs border border-outline-variant/40 focus:outline-none">
-              <option value="headphones">قسم السماعات والصوتيات</option>
               <option value="chargers">قسم الشواحن</option>
               <option value="cables">قسم الوصلات والكابلات</option>
-              <option value="speakers">قسم الصبات والمكبرات</option>
               <option value="phones">قسم التليفونات (IMEI)</option>
               <option value="covers">قسم الجرابات والحمايات</option>
               <option value="accessories">قسم الإكسسوارات العامة</option>
@@ -2258,19 +2117,7 @@
               <input type="text" id="prod-phone-color" placeholder="أسود، أزرق..." class="w-full bg-surface rounded-lg p-1.5 text-xs border border-outline-variant/30"/>
             </div>
           </div>
-          <div class="pt-1.5 border-t border-outline-variant/20">
-            <label class="block text-[11px] font-bold text-on-surface-variant mb-1 flex items-center gap-1">
-              <span class="material-symbols-outlined text-blue-400 text-sm">phone_iphone</span>
-              <span>رقم التليفون / الخط المرتبط بالجهاز</span>
-            </label>
-            <div class="flex items-center gap-2">
-              <input type="text" id="prod-phone-number" placeholder="مثال: 01012345678" class="flex-1 bg-surface font-numeric-table font-bold rounded-lg p-1.5 text-xs border border-outline-variant/30 text-sky-400 focus:outline-none"/>
-              <select id="prod-phone-number-select" onchange="if(this.value) document.getElementById('prod-phone-number').value = this.value" class="bg-surface rounded-lg p-1.5 text-[11px] border border-outline-variant/30 text-on-surface focus:outline-none max-w-[190px]">
-                <option value="">-- ربط بخط كاش --</option>
-              </select>
-            </div>
-            <span class="text-[10px] text-on-surface-variant mt-0.5 block">يمكنك كتابة أي رقم تليفون أو اختيار أي خط من خطوط فودافون كاش الـ 18 لربطه مباشرة بالتليفون.</span>
-          </div>
+          <div class="hidden"><input type="hidden" id="prod-phone-number" value=""/></div>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5">
@@ -2571,7 +2418,7 @@
         <div class="flex items-center gap-2.5">
           <span class="material-symbols-outlined text-blue-400 text-2xl">contact_phone</span>
           <div>
-            <h3 class="font-bold text-white text-base">إدارة وتسجيل أرقام جميع الخطوط (الـ 18 خط)</h3>
+            <h3 class="font-bold text-white text-base">إدارة وتسجيل أرقام جميع الخطوط (الـ 5 خطوط)</h3>
             <p class="text-xs text-slate-400">سجل رقم كل خط ليرتبط به في النظام وتظهر أرقامه في بطاقات الخطوط ورسائل الكاش</p>
           </div>
         </div>
@@ -2587,7 +2434,7 @@
       </div>
 
       <div class="p-4 bg-surface-container-low border-t border-outline-variant/20 flex items-center justify-between shrink-0">
-        <span class="text-xs text-on-surface-variant font-bold">18 خط فودافون كاش متاح</span>
+        <span class="text-xs text-on-surface-variant font-bold">5 خطوط فودافون كاش متاحة</span>
         <div class="flex items-center gap-2">
           <button onclick="window.closeAllLinesModal()" class="px-4 py-2 rounded-xl bg-surface-container text-on-surface font-bold text-xs cursor-pointer">إلغاء</button>
           <button onclick="window.saveAllLinesPhones()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white font-bold text-xs shadow-md shadow-blue-950/40 flex items-center gap-1.5 cursor-pointer">
@@ -2673,10 +2520,6 @@
         <button onclick="window.closeMobileCategoryMenu()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer"><span class="material-symbols-outlined text-xl">close</span></button>
       </div>
       <div class="grid grid-cols-2 gap-2 text-xs font-bold">
-        <button onclick="window.navigateTo('headphones-audio'); window.closeMobileCategoryMenu();" class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 flex items-center gap-2 cursor-pointer">
-          <span class="material-symbols-outlined text-blue-400">headphones</span>
-          <span>السماعات</span>
-        </button>
         <button onclick="window.navigateTo('chargers-inventory'); window.closeMobileCategoryMenu();" class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 flex items-center gap-2 cursor-pointer">
           <span class="material-symbols-outlined text-blue-400">power</span>
           <span>الشواحن</span>
@@ -2684,10 +2527,6 @@
         <button onclick="window.navigateTo('cables-inventory'); window.closeMobileCategoryMenu();" class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 flex items-center gap-2 cursor-pointer">
           <span class="material-symbols-outlined text-blue-400">cable</span>
           <span>الوصلات</span>
-        </button>
-        <button onclick="window.navigateTo('speakers-sound'); window.closeMobileCategoryMenu();" class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 flex items-center gap-2 cursor-pointer">
-          <span class="material-symbols-outlined text-blue-400">speaker</span>
-          <span>الصبات</span>
         </button>
         <button onclick="window.navigateTo('phones-sales-inventory'); window.closeMobileCategoryMenu();" class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 flex items-center gap-2 cursor-pointer">
           <span class="material-symbols-outlined text-blue-400">smartphone</span>
@@ -2810,48 +2649,7 @@
     </div>
   </div>
 
-  <!-- ==========================================
-       MODAL: LINK PHONE NUMBER (ربط التليفون برقم الخط)
-       ========================================== -->
-  <div id="modal-link-phone" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="bg-slate-900 text-slate-100 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-800 animate-in zoom-in-95 duration-150 flex flex-col">
-      <div class="p-4 sm:p-5 bg-navy-dark text-white border-b border-slate-800 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-blue-400 text-2xl">phonelink_ring</span>
-          <div>
-            <h3 class="font-bold text-white text-base">ربط التليفون برقم هاتف أو شريحة</h3>
-            <span id="link-phone-prod-name" class="text-xs text-slate-300 font-bold block">اسم الهاتف</span>
-          </div>
-        </div>
-        <button onclick="window.closeLinkPhoneModal()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
-          <span class="material-symbols-outlined text-xl">close</span>
-        </button>
-      </div>
-
-      <div class="p-5 flex flex-col gap-3.5 text-xs">
-        <input type="hidden" id="link-phone-prod-id" value=""/>
-
-        <div>
-          <label class="block font-bold text-on-surface-variant mb-1">اختر من أرقام خطوط كاش الـ 18 المسجلة:</label>
-          <select id="link-phone-quick-select" onchange="if(this.value) document.getElementById('link-phone-input').value = this.value" class="w-full bg-surface-container text-on-surface rounded-xl px-3 py-2 text-xs border border-outline-variant/40 focus:outline-none">
-            <option value="">-- اضغط للاختيار من الخطوط الـ 18 --</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block font-bold text-on-surface-variant mb-1">أو اكتب أي رقم هاتف مخصص يدوياً:</label>
-          <input type="tel" id="link-phone-input" placeholder="مثال: 01012345678" class="w-full bg-surface-container text-on-surface font-numeric-table font-bold rounded-xl px-3.5 py-2 text-sm border border-outline-variant/40 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sky-400"/>
-        </div>
-
-        <div class="pt-3 border-t border-outline-variant/20 flex items-center justify-end gap-2">
-          <button onclick="window.closeLinkPhoneModal()" class="px-4 py-2 rounded-xl bg-surface-container text-on-surface font-bold text-xs cursor-pointer">إلغاء</button>
-          <button onclick="window.saveLinkedPhone()" class="px-6 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white font-bold text-xs shadow-md shadow-blue-950/30 flex items-center gap-1.5 cursor-pointer">
-            <span class="material-symbols-outlined text-sm">save</span>
-            <span>حفظ وربط الرقم بالهاتف</span>
-          </button>
-        </div>
-      </div>
-    </div>
+  <!-- LINK PHONE MODAL (Removed per user request) -->
   </div>
 
   <!-- Action Toast Notification -->
@@ -3285,10 +3083,16 @@ function generateNextInvoiceNumber() {
 function ensureVodafoneLines() {
   const needsZeroReset = !localStorage.getItem(STORAGE_KEYS.ZERO_CHECK);
   
-  if (!Store.vodafoneLines || Store.vodafoneLines.length === 0 || needsZeroReset) {
+  // Truncate if more than 5 lines
+  if (Store.vodafoneLines && Store.vodafoneLines.length > 5) {
+    Store.vodafoneLines = Store.vodafoneLines.slice(0, 5);
+    setLocal(STORAGE_KEYS.VODAFONE_LINES, Store.vodafoneLines);
+  }
+
+  if (!Store.vodafoneLines || Store.vodafoneLines.length === 0 || needsZeroReset || Store.vodafoneLines.length !== 5) {
     const existing = Store.vodafoneLines || [];
     const lines = [];
-    for (let i = 1; i <= 18; i++) {
+    for (let i = 1; i <= 5; i++) {
       const prev = existing.find(l => l.lineNum === i) || {};
       lines.push({
         id: `line_${i}`,
@@ -3307,7 +3111,7 @@ function ensureVodafoneLines() {
     setLocal(STORAGE_KEYS.VODAFONE_LINES, Store.vodafoneLines);
     localStorage.setItem(STORAGE_KEYS.ZERO_CHECK, 'true');
   } else {
-    // Ensure all 18 lines have deviceName
+    // Ensure all 5 lines have deviceName
     let changed = false;
     Store.vodafoneLines.forEach((l) => {
       if (!l.deviceName) {
@@ -3324,7 +3128,7 @@ ensureVodafoneLines();
 // Reset all 18 lines to 0.00 balance
 function resetAllVodafoneLines() {
   const lines = [];
-  for (let i = 1; i <= 18; i++) {
+  for (let i = 1; i <= 5; i++) {
     const existing = (Store.vodafoneLines || []).find(l => l.lineNum === i) || {};
     lines.push({
       id: `line_${i}`,
@@ -3344,8 +3148,11 @@ function resetAllVodafoneLines() {
   notifySubscribers("vodafone_lines_updated", Store.vodafoneLines);
 
   if (db) {
-    for (let i = 1; i <= 18; i++) {
+    for (let i = 1; i <= 5; i++) {
       setDoc(doc(db, "vodafone_lines", `line_${i}`), lines[i - 1], { merge: true }).catch(console.warn);
+    }
+  }
+}).catch(console.warn);
     }
   }
   return lines;
@@ -3438,7 +3245,7 @@ async function initRealtimeSync() {
         });
 
         const lines = [];
-        for (let i = 1; i <= 18; i++) {
+        for (let i = 1; i <= 5; i++) {
           if (linesMap[i]) {
             lines.push(linesMap[i]);
           } else {
@@ -4016,8 +3823,8 @@ async function updateVodafoneLineSettings(lineNum, data) {
 
 async function recordVodafoneTransaction({ lineNum, type, amount, commission, customerPhone, notes, transactionId }) {
   const cleanLineNum = parseInt(lineNum, 10);
-  if (isNaN(cleanLineNum) || cleanLineNum < 1 || cleanLineNum > 18) {
-    throw new Error("رقم الخط غير صحيح، يجب أن يكون بين 1 و 18");
+  if (isNaN(cleanLineNum) || cleanLineNum < 1 || cleanLineNum > 5) {
+    throw new Error("رقم الخط غير صحيح، يجب أن يكون بين 1 و 5");
   }
 
   const numAmount = parseFloat(amount) || 0;
@@ -4733,7 +4540,7 @@ async function processIncomingSMS({ sender, body, simPhone, slot, timestamp }) {
   }
   if (!matchedLine && slot) {
     const slotNum = parseInt(slot, 10);
-    if (!isNaN(slotNum) && slotNum >= 1 && slotNum <= 18) {
+    if (!isNaN(slotNum) && slotNum >= 1 && slotNum <= 5) {
       matchedLine = Store.vodafoneLines.find(l => l.lineNum === slotNum);
     }
   }
@@ -5147,13 +4954,10 @@ const ALL_VIEWS = [
   'manual-inventory',
   'chargers-inventory',
   'cables-inventory',
-  'headphones-audio',
-  'speakers-sound',
   'phones-sales-inventory',
   'covers-inventory',
   'accessories-inventory',
-  'sms-sync-hub'
-];
+  ];
 
 function setupNavigation() {
   document.addEventListener('click', (e) => {
@@ -5250,7 +5054,7 @@ function renderCurrentView() {
     case 'accessories-inventory':
       renderAccessoriesPage();
       break;
-    case 'sms-sync-hub':
+    case :
       renderSmsSyncHub();
       break;
     default:
@@ -5260,21 +5064,28 @@ function renderCurrentView() {
 
 // Global Header & Sidebar Badges
 function updateGlobalHeaderBadges() {
-  const drawerCash = Store.drawer ? (parseFloat(Store.drawer.currentCash) || 0) : 0;
-  setElemText('header-cash-balance', `${formatMoney(drawerCash)} ج.م`);
-  setElemText('sidebar-drawer-val', `${formatMoney(drawerCash)} ج.م`);
+  const availableProducts = (Store.products || []).filter(p => {
+    if (p.category === 'phones' && p.status === 'sold') return false;
+    return (parseFloat(p.quantity) || 0) > 0;
+  });
 
-  // Calculate totals
-  const totalProds = Store.products.reduce((acc, p) => acc + (p.quantity || 0), 0);
-  const totalSalesVal = Store.salesInvoices.reduce((acc, s) => acc + (s.totalAmount || 0), 0);
+  const totalProds = availableProducts.reduce((acc, p) => acc + (parseFloat(p.quantity) || 0), 0);
+  const totalStockBuyValue = availableProducts.reduce((acc, p) => acc + ((parseFloat(p.buyPrice) || 0) * (parseFloat(p.quantity) || 0)), 0);
+  const totalStockSellValue = availableProducts.reduce((acc, p) => acc + ((parseFloat(p.sellPrice) || 0) * (parseFloat(p.quantity) || 0)), 0);
+  const totalSalesVal = Store.salesInvoices.reduce((acc, s) => acc + (parseFloat(s.totalAmount) || 0), 0);
   const lowStockProducts = getLowStockProducts();
   const lowStockCount = lowStockProducts.length;
 
   setElemText('stat-dash-stock-total', totalProds);
-  setElemText('stat-dash-sales', formatMoney(totalSalesVal));
+  setElemText('stat-dash-stock-buy-value', formatMoney(totalStockBuyValue) + ' ج.م');
+  setElemText('stat-dash-stock-sell-value', formatMoney(totalStockSellValue) + ' ج.م');
+  setElemText('stat-dash-sales', formatMoney(totalSalesVal) + ' ج.م');
   setElemText('stat-dash-sales-count', `${Store.salesInvoices.length} عمليات بيع`);
   setElemText('stat-dash-low-stock', lowStockCount);
   setElemText('header-low-stock-count', lowStockCount);
+
+  const totalVodafoneBalance = (Store.vodafoneLines || []).slice(0, 5).reduce((acc, l) => acc + (parseFloat(l.balance) || 0), 0);
+  setElemText('stat-dash-vodafone-balance', formatMoney(totalVodafoneBalance) + ' ج.م');
 
   const headerLowStockBtn = document.getElementById('btn-header-low-stock');
   if (headerLowStockBtn) {
@@ -5576,7 +5387,7 @@ function renderVodafoneMonitor() {
   setElemText('vm-today-profits-count', `${todayTxs.length} إجمالي حركات اليوم`);
 
   setElemText('vm-total-balance-val', `${formatMoney(totalWalletsBalance)} ج.م`);
-  setElemText('vm-total-devices-count', `18 هاتف وخط متصل 🟢`);
+  setElemText('vm-total-devices-count', `5 هواتف وخطوط متصلة 🟢`);
 
   // Render 18 Lines & Connected Hardware Devices Cards
   const linesGrid = document.getElementById('vodafone-monitor-lines-grid');
@@ -5839,7 +5650,7 @@ window.saveLineDeviceSettings = async () => {
   const deviceName = (document.getElementById('line-device-edit-name')?.value || '').trim();
   const monthlyLimit = parseFloat(document.getElementById('line-device-edit-limit')?.value) || 100000;
 
-  if (isNaN(lineNum) || lineNum < 1 || lineNum > 18) return;
+  if (isNaN(lineNum) || lineNum < 1 || lineNum > 5) return;
 
   await updateVodafoneLineSettings(lineNum, {
     phone,
@@ -6065,7 +5876,7 @@ window.selectVodafoneLine = (num) => {
 };
 
 window.confirmResetAllLines = () => {
-  if (confirm("هل أنت متأكد تماماً من تصفير أرصدة جميع الخطوط الـ 18 إلى 0.00 ج.م؟ (سيتم تصفير الرصيد لجميع الخطوط)")) {
+  if (confirm("هل أنت متأكد تماماً من تصفير أرصدة جميع الخطوط الـ 5 إلى 0.00 ج.م؟ (سيتم تصفير الرصيد لجميع الخطوط)")) {
     resetAllVodafoneLines();
     renderVodafoneHub();
     showToast("تم تصفير جميع خطوط فودافون كاش بنجاح (الرصيد: 0.00 ج.م)", "refresh");
@@ -6109,7 +5920,7 @@ function renderChargersPage() {
     if (filtered.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="8" class="py-14 text-center">
+          <td colspan="7" class="py-14 text-center">
             <div class="flex flex-col items-center justify-center gap-2 max-w-sm mx-auto text-on-surface-variant">
               <span class="material-symbols-outlined text-[40px] opacity-30">power</span>
               <span class="font-headline-sm font-bold text-on-surface">لا توجد شواحن مسجلة</span>
@@ -6518,20 +6329,7 @@ function renderPhonesPage() {
           </td>
           <td class="py-3 px-4 font-bold text-on-surface text-sm">${item.name} (${item.brand || ''})</td>
           <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-lg text-xs bg-surface-container text-on-surface-variant">${item.storage || ''} ${item.color ? '- ' + item.color : ''}</span></td>
-          <td class="py-3 px-4">
-            ${item.linkedPhoneNumber || item.customerPhone ? `
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 font-bold font-numeric-table text-xs border border-emerald-500/20">
-                <span class="material-symbols-outlined text-[15px]">call</span>
-                <span>${item.linkedPhoneNumber || item.customerPhone}</span>
-                <button onclick="window.openLinkPhoneModal('${item.id}')" title="تغيير الرقم المرتبط" class="text-on-surface-variant hover:text-secondary underline mr-1 text-[10px]">تعديل</button>
-              </div>
-            ` : `
-              <button onclick="window.openLinkPhoneModal('${item.id}')" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-secondary text-xs font-bold transition-colors inline-flex items-center gap-1 border border-outline-variant/30">
-                <span class="material-symbols-outlined text-[14px]">add_call</span>
-                + ربط برقم
-              </button>
-            `}
-          </td>
+          
           <td class="py-3 px-4 font-numeric-table font-bold text-emerald-400">${formatMoney(item.sellPrice)} ج.م</td>
           <td class="py-3 px-4">
             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${item.status === 'available' ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-slate-500/15 text-slate-400 border border-slate-500/30'}">
@@ -8589,7 +8387,7 @@ window.saveAllLinesPhones = async () => {
   for (const input of inputs) {
     const lineNum = parseInt(input.getAttribute('data-line-num'), 10);
     const phone = (input.value || '').trim();
-    if (lineNum >= 1 && lineNum <= 18) {
+    if (lineNum >= 1 && lineNum <= 5) {
       await updateVodafoneLineSettings(lineNum, { phone });
       count++;
     }
@@ -8764,7 +8562,7 @@ export function getAllAvailablePhoneNumbers() {
     if (num) {
       numbers.push({ number: num, label: `خط ${l.lineNum} - فودافون كاش (${num})` });
     } else {
-      numbers.push({ number: `خط ${l.lineNum}`, label: `خط ${l.lineNum} - فودافون كاش (18 خط)` });
+      numbers.push({ number: `خط ${l.lineNum}`, label: `خط ${l.lineNum} - فودافون كاش (5 خطوط)` });
     }
   });
 
@@ -8784,7 +8582,7 @@ export function populatePhoneSelectOptions(selectElemId, currentVal = '') {
   const sel = document.getElementById(selectElemId);
   if (!sel) return;
   const numbers = getAllAvailablePhoneNumbers();
-  sel.innerHTML = `<option value="">-- اختر من خطوط فودافون كاش (18 خط) أو الأرقام المسجلة --</option>` +
+  sel.innerHTML = `<option value="">-- اختر من خطوط فودافون كاش (5 خطوط) أو الأرقام المسجلة --</option>` +
     numbers.map(n => `<option value="${n.number}" ${n.number === currentVal ? 'selected' : ''}>${n.label}</option>`).join('');
 }
 
@@ -9435,8 +9233,6 @@ window.renderMasterCatalog = function() {
       { id: 'phones', label: 'التليفونات' },
       { id: 'chargers', label: 'الشواحن' },
       { id: 'cables', label: 'الوصلات' },
-      { id: 'headphones', label: 'السماعات' },
-      { id: 'speakers', label: 'الصبات' },
       { id: 'covers', label: 'الجرابات' },
       { id: 'accessories', label: 'الإكسسوارات' },
       { id: 'manual', label: 'المخزن اليدوي' }
